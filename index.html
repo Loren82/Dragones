@@ -45,6 +45,8 @@
             overflow: hidden;
             min-height: 700px;
             border: 1px solid #2a2a3a;
+            display: flex;
+            flex-direction: column;
         }
 
         @media (orientation: landscape) and (max-height: 600px) {
@@ -67,7 +69,7 @@
             }
             
             .icon-grid {
-                grid-template-columns: repeat(4, 1fr);
+                grid-template-columns: repeat(3, 1fr);
                 gap: 10px;
             }
             
@@ -159,24 +161,25 @@
             font-weight: 700;
         }
 
-        #menu-screen {
+        #menu-screen, #puertas-screen {
             display: none;
             flex-direction: column;
-            gap: 18px;
-            padding: 10px 0 20px;
+            gap: 14px;
+            padding: 10px 0 70px;
+            flex: 1;
         }
 
         .icon-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-top: 10px;
+            gap: 16px;
+            margin-top: 5px;
         }
 
         .icon-item {
             background: linear-gradient(145deg, #1a1a22, #0d0d12);
             border-radius: 24px;
-            padding: 20px 10px;
+            padding: 18px 8px;
             text-align: center;
             text-decoration: none;
             color: #ccc;
@@ -187,8 +190,14 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            min-height: 130px;
+            min-height: 120px;
             cursor: pointer;
+        }
+
+        .icon-item.full-width {
+            grid-column: span 2;
+            min-height: 105px;
+            padding: 14px 8px;
         }
 
         .icon-item:active {
@@ -197,16 +206,21 @@
         }
 
         .icon-emoji {
-            font-size: 4.2rem;
+            font-size: 3.6rem;
             margin-bottom: 6px;
             filter: drop-shadow(0 4px 8px rgba(0,0,0,0.6));
         }
 
+        .icon-item.full-width .icon-emoji {
+            font-size: 3.2rem;
+            margin-bottom: 4px;
+        }
+
         .icon-label {
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 2px;
+            letter-spacing: 1.5px;
             background: rgba(255,255,255,0.04);
             padding: 4px 14px;
             border-radius: 30px;
@@ -215,9 +229,67 @@
             text-shadow: 0 0 10px rgba(200,180,100,0.1);
         }
 
+        /* ESTILOS LISTA CLAVES PUERTAS */
+        .puertas-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 5px;
+        }
+
+        .puerta-item {
+            background: linear-gradient(145deg, #1a1a22, #0d0d12);
+            border: 1px solid #2a2a3a;
+            border-radius: 18px;
+            padding: 16px 20px;
+            box-shadow: 0 6px 0 #050508, 0 10px 20px rgba(0,0,0,0.7);
+            cursor: pointer;
+            transition: all 0.15s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .puerta-item:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #050508;
+        }
+
+        .puerta-nombre {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #c0b090;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .puerta-clave {
+            display: none;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #2a2a3a;
+            width: 100%;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #ffff33;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 2px;
+            text-shadow: 0 0 15px rgba(255, 255, 51, 0.4);
+        }
+
+        .puerta-item.active {
+            border-color: #c4a030;
+        }
+
+        .puerta-item.active .puerta-clave {
+            display: block;
+        }
+
         .clave-pda-bg {
             position: absolute;
             bottom: 20px;
+            left: 0;
             width: 100%;
             text-align: center;
             font-size: 1.8rem;
@@ -237,13 +309,14 @@
             border: none;
             color: #8a7a5a;
             font-size: 1.6rem;
-            padding-bottom: 10px;
+            padding-bottom: 6px;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 10px;
             font-weight: 300;
             transition: 0.2s;
+            align-self: flex-start;
         }
 
         .back-btn:hover {
@@ -268,7 +341,6 @@
 
         <!-- PANTALLA INICI -->
         <div id="home-screen">
-            
             <div class="dragon-image-wrapper" id="dragonWrapper">
                 <img src="ojo_dragon.jpg" alt="Ull de drac" id="dragonImage" onerror="showDragonFallback()">
             </div>
@@ -285,7 +357,6 @@
             <button class="back-btn" id="backBtn">← <span>Tornar</span></button>
 
             <div class="icon-grid">
-
                 <div class="icon-item external-link" data-url="https://forms.office.com/Pages/ResponsePage.aspx?id=5IJ0qb4dJUyik3gOc3n0niAcJ-nHf9hBsq5xpGjE_kNUQlJQSldCMDEzNjFZTFo5OFdYVjBHNTRVUCQlQCN0PWcu&origin=QRCode">
                     <div class="icon-emoji">⚔️</div>
                     <div class="icon-label">ARMES</div>
@@ -305,6 +376,55 @@
                     <div class="icon-emoji">📷</div>
                     <div class="icon-label">CÀMERES</div>
                 </div>
+
+                <div class="icon-item full-width" id="openPuertasBtn">
+                    <div class="icon-emoji">🚪</div>
+                    <div class="icon-label">CLAVES PUERTAS</div>
+                </div>
+            </div>
+
+            <div class="clave-pda-bg">CLAU PDA 8008206</div>
+        </div>
+
+        <!-- PANTALLA CLAVES PUERTAS -->
+        <div id="puertas-screen">
+            <button class="back-btn" id="backToMenuBtn">← <span>Tornar</span></button>
+
+            <div class="puertas-list">
+                <div class="puerta-item">
+                    <div class="puerta-nombre">Sant Marti</div>
+                    <div class="puerta-clave">2595A</div>
+                </div>
+
+                <div class="puerta-item">
+                    <div class="puerta-nombre">C. Vella</div>
+                    <div class="puerta-clave">0207A</div>
+                </div>
+
+                <div class="puerta-item">
+                    <div class="puerta-nombre">Eixample</div>
+                    <div class="puerta-clave">30ok23930k</div>
+                </div>
+
+                <div class="puerta-item">
+                    <div class="puerta-nombre">Hospitalet</div>
+                    <div class="puerta-clave">62ok07250k</div>
+                </div>
+
+                <div class="puerta-item">
+                    <div class="puerta-nombre">ABP Cerdanyola</div>
+                    <div class="puerta-clave">41ok2580ok</div>
+                </div>
+
+                <div class="puerta-item">
+                    <div class="puerta-nombre">Granollers</div>
+                    <div class="puerta-clave">42ok4051ok</div>
+                </div>
+
+                <div class="puerta-item">
+                    <div class="puerta-nombre">ABP Ripollet</div>
+                    <div class="puerta-clave">42ok2580ok</div>
+                </div>
             </div>
 
             <div class="clave-pda-bg">CLAU PDA 8008206</div>
@@ -315,7 +435,10 @@
     <script>
         const homeScreen = document.getElementById('home-screen');
         const menuScreen = document.getElementById('menu-screen');
+        const puertasScreen = document.getElementById('puertas-screen');
         const backBtn = document.getElementById('backBtn');
+        const openPuertasBtn = document.getElementById('openPuertasBtn');
+        const backToMenuBtn = document.getElementById('backToMenuBtn');
 
         function showDragonFallback() {
             const wrapper = document.getElementById('dragonWrapper');
@@ -331,6 +454,27 @@
             e.stopPropagation();
             menuScreen.style.display = 'none';
             homeScreen.style.display = 'flex';
+        });
+
+        openPuertasBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            menuScreen.style.display = 'none';
+            puertasScreen.style.display = 'flex';
+        });
+
+        backToMenuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            puertasScreen.style.display = 'none';
+            menuScreen.style.display = 'flex';
+            // Oculta cualquier clave abierta al volver atrás
+            document.querySelectorAll('.puerta-item').forEach(item => item.classList.remove('active'));
+        });
+
+        // DESPLEGAR / OCULTAR CLAVE AL PULSAR EL NOMBRE
+        document.querySelectorAll('.puerta-item').forEach(item => {
+            item.addEventListener('click', function() {
+                this.classList.toggle('active');
+            });
         });
 
         // APERTURA AUTOMÁTICA EN EL NAVEGADOR PREDETERMINADO DEL DISPOSITIVO
