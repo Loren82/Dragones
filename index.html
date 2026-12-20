@@ -613,24 +613,37 @@
         function renderConferenciesDropdown() {
             conferenciesList.innerHTML = '';
 
-            const sortedData = [...CONFERENCIES_DATA].sort((a, b) =>
-                a.nombre.localeCompare(b.nombre, 'ca', { sensitivity: 'base' })
-            );
+            // Contar cuántas veces aparece cada nombre para detectar duplicados
+            const nameCounts = {};
+            CONFERENCIES_DATA.forEach((item) => {
+                const key = item.nombre.trim().toUpperCase();
+                nameCounts[key] = (nameCounts[key] || 0) + 1;
+            });
+
+            const sortedData = [...CONFERENCIES_DATA].sort((a, b) => {
+                const cmp = a.nombre.localeCompare(b.nombre, 'ca', { sensitivity: 'base' });
+                if (cmp !== 0) return cmp;
+                return a.derecha.localeCompare(b.derecha, 'ca', { sensitivity: 'base' });
+            });
 
             sortedData.forEach((item) => {
+                const key = item.nombre.trim().toUpperCase();
+                const isDuplicate = nameCounts[key] > 1;
+                const displayLabel = isDuplicate ? `${item.nombre} (${item.derecha})` : item.nombre;
+
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = 'dropdown-option';
-                btn.textContent = item.nombre;
+                btn.textContent = displayLabel;
                 btn.addEventListener('click', () => {
                     document.querySelectorAll('.dropdown-option').forEach(el => el.classList.remove('selected'));
                     btn.classList.add('selected');
 
-                    dropdownSelectedLabel.textContent = item.nombre;
+                    dropdownSelectedLabel.textContent = displayLabel;
                     conferenciesDropdown.classList.remove('open');
                     dropdownArrow.textContent = '▾';
 
-                    detalleNombre.textContent = item.nombre;
+                    detalleNombre.textContent = displayLabel;
                     detalleValor.textContent = `${item.izquierda} · ${item.derecha}`;
                     detalleIcono.classList.add('visible');
                 });
