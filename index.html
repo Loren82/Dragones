@@ -613,7 +613,11 @@
         function renderConferenciesDropdown() {
             conferenciesList.innerHTML = '';
 
-            CONFERENCIES_DATA.forEach((item) => {
+            const sortedData = [...CONFERENCIES_DATA].sort((a, b) =>
+                a.nombre.localeCompare(b.nombre, 'ca', { sensitivity: 'base' })
+            );
+
+            sortedData.forEach((item) => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 btn.className = 'dropdown-option';
