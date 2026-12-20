@@ -613,10 +613,9 @@
         function renderConferenciesDropdown() {
             conferenciesList.innerHTML = '';
 
-            // Contar cuántas veces aparece cada nombre para detectar duplicados
             const nameCounts = {};
             CONFERENCIES_DATA.forEach((item) => {
-                const key = item.nombre.trim().toUpperCase();
+                const key = item.nombre.trim().toLowerCase();
                 nameCounts[key] = (nameCounts[key] || 0) + 1;
             });
 
@@ -627,9 +626,9 @@
             });
 
             sortedData.forEach((item) => {
-                const key = item.nombre.trim().toUpperCase();
+                const key = item.nombre.trim().toLowerCase();
                 const isDuplicate = nameCounts[key] > 1;
-                const displayLabel = isDuplicate ? `${item.nombre} (${item.derecha})` : item.nombre;
+                const displayLabel = isDuplicate ? `${item.nombre} · ${item.derecha}` : item.nombre;
 
                 const btn = document.createElement('button');
                 btn.type = 'button';
