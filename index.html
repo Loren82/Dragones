@@ -506,19 +506,18 @@
             vertical-align: middle;
             font-size: 0.67rem;
             font-weight: 800;
-            color: #0b0f17;
-            background: #182030;
+            color: #e2e8f0;
+            background: #151c2b;
             cursor: pointer;
             position: relative;
             user-select: none;
         }
 
-        /* Colores de semanas en horizontal según el cuadrante de referencia */
-        .week-rt { background: #dc2626; color: #ffffff; }
-        .week-rm, .week-rg { background: #22c55e; color: #07130b; }
-        .week-reg { background: #facc15; color: #171303; }
-        .week-rf { background: #0ea5e9; color: #05131c; }
-        .week-f { background: #1e293b; color: #e2e8f0; }
+        /* Colores por día exacto (no por semana entera) */
+        .day-color-red { background: #dc2626; color: #ffffff; }
+        .day-color-green { background: #22c55e; color: #07130b; }
+        .day-color-yellow { background: #facc15; color: #171303; }
+        .day-color-blue { background: #0ea5e9; color: #05131c; }
 
         .q-day.empty {
             background: #090c12;
@@ -526,7 +525,7 @@
             pointer-events: none;
         }
 
-        /* Recuadro de color elegido por el usuario encima del color de semana */
+        /* Recuadro de color elegido por el usuario encima del color del día */
         .q-day.marked::after {
             content: '';
             position: absolute;
@@ -793,11 +792,10 @@
                     <button class="back-btn" id="backFromQuadrantBtn">← <span>Menú</span></button>
                     <span class="quadrant-badge">UNITAT 4 2027/28</span>
                     <div class="quadrant-legend">
-                        <span class="legend-pill week-rt">RT</span>
-                        <span class="legend-pill week-rm">RM / RG</span>
-                        <span class="legend-pill week-reg">REG</span>
-                        <span class="legend-pill week-rf">RF41 / RF42</span>
-                        <span class="legend-pill week-f">F</span>
+                        <span class="legend-pill day-color-red">Dies exactes</span>
+                        <span class="legend-pill day-color-green">Dies exactes</span>
+                        <span class="legend-pill day-color-yellow">Dies exactes</span>
+                        <span class="legend-pill day-color-blue">Dies exactes</span>
                     </div>
                 </div>
                 <div class="quadrant-actions">
@@ -911,92 +909,93 @@
             { izquierda: '621', nombre: 'Transits RPC', derecha: 'RPC' }
         ];
 
+        // Colores base por DÍA EXACTO (valores: 'r' rojo, 'g' verde, 'y' amarillo, 'b' azul, null sin color)
         const QUADRANT_MONTHS = [
             { id: '2028-02', label: 'FEBRER', hours: '126 HORES', rows: [
-                { shift: 'RT', days: [1,2,3,4,5,6,7] },
-                { shift: 'F', days: [8,9,10,11,12,13,14] },
-                { shift: 'RF41', days: [15,16,17,18,19,20,21] },
-                { shift: 'F', days: [22,23,24,25,26,27,28] }
+                { shift: 'RT', days: [1,2,3,4,5,6,7], colors: ['r','r','r','r','r','r','r'] },
+                { shift: 'F', days: [8,9,10,11,12,13,14], colors: [null,null,null,null,null,null,null] },
+                { shift: 'RF41', days: [15,16,17,18,19,20,21], colors: ['b','b','b','b','b','b','b'] },
+                { shift: 'F', days: [22,23,24,25,26,27,28], colors: [null,null,null,null,null,null,null] }
             ]},
             { id: '2028-03', label: 'MARÇ', hours: '171 HORES', rows: [
-                { shift: 'F', days: [1,2,3,4,5,6,7] },
-                { shift: 'REG', days: [8,9,10,11,12,13,14] },
-                { shift: 'RT', days: [15,16,17,18,19,20,21] },
-                { shift: 'F', days: [22,23,24,25,26,27,28] },
-                { shift: 'RF42', days: [29,30,31,null,null,null,null] }
+                { shift: 'F', days: [1,2,3,4,5,6,7], colors: ['g','g','g','g','g','g','g'] },
+                { shift: 'REG', days: [8,9,10,11,12,13,14], colors: [null,'y','y','y',null,null,null] },
+                { shift: 'RT', days: [15,16,17,18,19,20,21], colors: ['r','r','r','r','r','r','r'] },
+                { shift: 'F', days: [22,23,24,25,26,27,28], colors: ['b','b','b','b','b','b','b'] },
+                { shift: 'RF42', days: [29,30,31,null,null,null,null], colors: ['b','b','b',null,null,null,null] }
             ]},
             { id: '2028-04', label: 'ABRIL', hours: '162 HORES', rows: [
-                { shift: 'RF42', days: [null,null,null,1,2,3,4] },
-                { shift: 'F', days: [5,6,7,8,9,10,11] },
-                { shift: 'RM', days: [12,13,14,15,16,17,18] },
-                { shift: 'REG', days: [19,20,21,22,23,24,25] },
-                { shift: 'RT', days: [26,27,28,29,30,null,null] }
+                { shift: 'RF42', days: [null,null,null,1,2,3,4], colors: [null,null,null,'b','b','b','b'] },
+                { shift: 'F', days: [5,6,7,8,9,10,11], colors: [null,null,null,null,null,null,null] },
+                { shift: 'RM', days: [12,13,14,15,16,17,18], colors: ['g','g','g','g','g','g','g'] },
+                { shift: 'REG', days: [19,20,21,22,23,24,25], colors: ['y','y','y','y',null,null,null] },
+                { shift: 'RT', days: [26,27,28,29,30,null,null], colors: ['r','r','r','r','r',null,null] }
             ]},
             { id: '2028-05', label: 'MAIG', hours: '144 HORES', rows: [
-                { shift: 'RT', days: [null,null,null,null,null,1,2] },
-                { shift: 'F', days: [3,4,5,6,7,8,9] },
-                { shift: 'RF41', days: [10,11,12,13,14,15,16] },
-                { shift: 'F', days: [17,18,19,20,21,22,23] },
-                { shift: 'RM', days: [24,25,26,27,28,29,30] },
-                { shift: 'RG', days: [31,null,null,null,null,null,null] }
+                { shift: 'RT', days: [null,null,null,null,null,1,2], colors: [null,null,null,null,null,'r','r'] },
+                { shift: 'F', days: [3,4,5,6,7,8,9], colors: [null,null,null,null,null,null,null] },
+                { shift: 'RF41', days: [10,11,12,13,14,15,16], colors: ['b','b','b','b','b','b','b'] },
+                { shift: 'F', days: [17,18,19,20,21,22,23], colors: ['g','g','g','g','g','g','g'] },
+                { shift: 'RM', days: [24,25,26,27,28,29,30], colors: ['g','g','g','g','g','g','g'] },
+                { shift: 'RG', days: [31,null,null,null,null,null,null], colors: ['g',null,null,null,null,null,null] }
             ]},
             { id: '2028-06', label: 'JUNY', hours: '144 HORES', rows: [
-                { shift: 'REG', days: [null,1,2,3,4,5,6] },
-                { shift: 'RT', days: [7,8,9,10,11,12,13] },
-                { shift: 'F', days: [14,15,16,17,18,19,20] },
-                { shift: 'RF42', days: [21,22,23,24,25,26,27] },
-                { shift: 'F', days: [28,29,30,null,null,null,null] }
+                { shift: 'REG', days: [null,1,2,3,4,5,6], colors: [null,null,null,null,null,null,null] },
+                { shift: 'RT', days: [7,8,9,10,11,12,13], colors: ['r','r','r','r','r','r','r'] },
+                { shift: 'F', days: [14,15,16,17,18,19,20], colors: [null,null,null,null,null,null,null] },
+                { shift: 'RF42', days: [21,22,23,24,25,26,27], colors: ['b','b','b','b','b','b','b'] },
+                { shift: 'F', days: [28,29,30,null,null,null,null], colors: [null,null,null,null,null,null,null] }
             ]},
             { id: '2028-07', label: 'JULIOL', hours: '144 HORES', rows: [
-                { shift: 'F', days: [null,null,null,1,2,3,4] },
-                { shift: 'RM', days: [5,6,7,8,9,10,11] },
-                { shift: 'REG', days: [12,13,14,15,16,17,18] },
-                { shift: 'RT', days: [19,20,21,22,23,24,25] },
-                { shift: 'F', days: [26,27,28,29,30,31,null] }
+                { shift: 'F', days: [null,null,null,1,2,3,4], colors: [null,null,null,null,null,null,null] },
+                { shift: 'RM', days: [5,6,7,8,9,10,11], colors: ['g','g','g','g','g','g','g'] },
+                { shift: 'REG', days: [12,13,14,15,16,17,18], colors: [null,null,'y','y',null,null,null] },
+                { shift: 'RT', days: [19,20,21,22,23,24,25], colors: ['r','r','r','r','r','r','r'] },
+                { shift: 'F', days: [26,27,28,29,30,31,null], colors: [null,null,null,null,null,null,null] }
             ]},
             { id: '2028-08', label: 'AGOST', hours: '144 HORES', rows: [
-                { shift: 'F', days: [null,null,null,null,null,null,1] },
-                { shift: 'RF41', days: [2,3,4,5,6,7,8] },
-                { shift: 'F', days: [9,10,11,12,13,14,15] },
-                { shift: 'RM', days: [16,17,18,19,20,21,22] },
-                { shift: 'F', days: [23,24,25,26,27,28,29] },
-                { shift: 'RT', days: [30,31,null,null,null,null,null] }
+                { shift: 'F', days: [null,null,null,null,null,null,1], colors: [null,null,null,null,null,null,null] },
+                { shift: 'RF41', days: [2,3,4,5,6,7,8], colors: ['b','b','b','b','b','b','b'] },
+                { shift: 'F', days: [9,10,11,12,13,14,15], colors: [null,null,null,null,null,null,null] },
+                { shift: 'RM', days: [16,17,18,19,20,21,22], colors: ['g','g','g','g','g','g','g'] },
+                { shift: 'F', days: [23,24,25,26,27,28,29], colors: [null,null,null,null,null,null,null] },
+                { shift: 'RT', days: [30,31,null,null,null,null,null], colors: ['r','r',null,null,null,null,null] }
             ]},
             { id: '2028-09', label: 'SETEMBRE', hours: '144 HORES', rows: [
-                { shift: 'RT', days: [null,null,1,2,3,4,5] },
-                { shift: 'F', days: [6,7,8,9,10,11,12] },
-                { shift: 'RF42', days: [13,14,15,16,17,18,19] },
-                { shift: 'F', days: [20,21,22,23,24,25,26] },
-                { shift: 'RM', days: [27,28,29,30,null,null,null] }
+                { shift: 'RT', days: [null,null,1,2,3,4,5], colors: [null,null,'r','r','r','r','r'] },
+                { shift: 'F', days: [6,7,8,9,10,11,12], colors: [null,null,null,null,null,null,null] },
+                { shift: 'RF42', days: [13,14,15,16,17,18,19], colors: ['b','b','b','b','b','b','b'] },
+                { shift: 'F', days: [20,21,22,23,24,25,26], colors: [null,null,null,null,null,null,null] },
+                { shift: 'RM', days: [27,28,29,30,null,null,null], colors: ['g','g','g','g',null,null,null] }
             ]},
             { id: '2028-10', label: 'OCTUBRE', hours: '171 HORES', rows: [
-                { shift: 'RM', days: [null,null,null,null,1,2,3] },
-                { shift: 'REG', days: [4,5,6,7,8,9,10] },
-                { shift: 'RT', days: [11,12,13,14,15,16,17] },
-                { shift: 'F', days: [18,19,20,21,22,23,24] },
-                { shift: 'RF41', days: [25,26,27,28,29,30,31] }
+                { shift: 'RM', days: [null,null,null,null,1,2,3], colors: [null,null,null,null,'g','g','g'] },
+                { shift: 'REG', days: [4,5,6,7,8,9,10], colors: [null,null,'y','y',null,null,null] },
+                { shift: 'RT', days: [11,12,13,14,15,16,17], colors: ['r','r','r','r','r','r','r'] },
+                { shift: 'F', days: [18,19,20,21,22,23,24], colors: [null,null,null,null,null,null,null] },
+                { shift: 'RF41', days: [25,26,27,28,29,30,31], colors: ['b','b','b','b','b','b','b'] }
             ]},
             { id: '2028-11', label: 'NOVEMBRE', hours: '144 HORES', rows: [
-                { shift: 'F', days: [1,2,3,4,5,6,7] },
-                { shift: 'RM', days: [8,9,10,11,12,13,14] },
-                { shift: 'REG', days: [15,16,17,18,19,20,21] },
-                { shift: 'RT', days: [22,23,24,25,26,27,28] },
-                { shift: 'F', days: [29,30,null,null,null,null,null] }
+                { shift: 'F', days: [1,2,3,4,5,6,7], colors: [null,null,null,null,null,null,null] },
+                { shift: 'RM', days: [8,9,10,11,12,13,14], colors: ['g','g','g',null,null,null,null] },
+                { shift: 'REG', days: [15,16,17,18,19,20,21], colors: [null,null,'y','y',null,null,null] },
+                { shift: 'RT', days: [22,23,24,25,26,27,28], colors: ['r','r','r','r','r','r','r'] },
+                { shift: 'F', days: [29,30,null,null,null,null,null], colors: [null,null,null,null,null,null,null] }
             ]},
             { id: '2028-12', label: 'DESEMBRE', hours: '144 HORES', rows: [
-                { shift: 'F', days: [null,null,1,2,3,4,5] },
-                { shift: 'RF42', days: [6,7,8,9,10,11,12] },
-                { shift: 'F', days: [13,14,15,16,17,18,19] },
-                { shift: 'RM', days: [20,21,22,23,24,25,26] },
-                { shift: 'REG', days: [27,28,29,30,31,null,null] }
+                { shift: 'F', days: [null,null,1,2,3,4,5], colors: [null,null,null,null,null,null,null] },
+                { shift: 'RF42', days: [6,7,8,9,10,11,12], colors: ['b','b','b','b','b','b','b'] },
+                { shift: 'F', days: [13,14,15,16,17,18,19], colors: [null,null,null,null,null,null,null] },
+                { shift: 'RM', days: [20,21,22,23,24,25,26], colors: ['g','g','g','g','g','g','g'] },
+                { shift: 'REG', days: [27,28,29,30,31,null,null], colors: [null,null,'y','y',null,null,null] }
             ]},
             { id: '2028-01', label: 'GENER-28', hours: '135 HORES', rows: [
-                { shift: 'F', days: [null,null,null,null,null,1,2] },
-                { shift: 'RT', days: [3,4,5,6,7,8,9] },
-                { shift: 'F', days: [10,11,12,13,14,15,16] },
-                { shift: 'RF41', days: [17,18,19,20,21,22,23] },
-                { shift: 'F', days: [24,25,26,27,28,29,30] },
-                { shift: 'RM', days: [31,null,null,null,null,null,null] }
+                { shift: 'F', days: [null,null,null,null,null,1,2], colors: [null,null,null,null,null,null,null] },
+                { shift: 'RT', days: [3,4,5,6,7,8,9], colors: ['r','r','r','r','r','r','r'] },
+                { shift: 'F', days: [10,11,12,13,14,15,16], colors: [null,null,null,null,null,null,null] },
+                { shift: 'RF41', days: [17,18,19,20,21,22,23], colors: ['b','b','b','b','b','b','b'] },
+                { shift: 'F', days: [24,25,26,27,28,29,30], colors: [null,null,null,null,null,null,null] },
+                { shift: 'RM', days: [31,null,null,null,null,null,null], colors: ['g',null,null,null,null,null,null] }
             ]}
         ];
 
@@ -1086,12 +1085,12 @@
             localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
         }
 
-        function getWeekColorClass(shift) {
-            if (shift === 'RT') return 'week-rt';
-            if (shift === 'RM' || shift === 'RG') return 'week-rm';
-            if (shift === 'REG') return 'week-reg';
-            if (shift === 'RF41' || shift === 'RF42') return 'week-rf';
-            return 'week-f';
+        function getDayColorClass(code) {
+            if (code === 'r') return 'day-color-red';
+            if (code === 'g') return 'day-color-green';
+            if (code === 'y') return 'day-color-yellow';
+            if (code === 'b') return 'day-color-blue';
+            return '';
         }
 
         let currentKey = null;
@@ -1199,14 +1198,14 @@
                     shiftTd.textContent = row.shift;
                     tr.appendChild(shiftTd);
 
-                    const weekClass = getWeekColorClass(row.shift);
-
                     row.days.forEach((day, idx) => {
                         const td = document.createElement('td');
                         if (!day) {
                             td.className = 'q-day empty';
                         } else {
-                            td.className = `q-day ${weekClass}`;
+                            const colorCode = row.colors ? row.colors[idx] : null;
+                            const dayColorClass = getDayColorClass(colorCode);
+                            td.className = `q-day ${dayColorClass}`.trim();
                             td.textContent = day;
                             const key = `${month.id}-${row.shift}-D${String(day).padStart(2, '0')}`;
                             const entry = notes[key];
