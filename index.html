@@ -14,16 +14,6 @@
     <link rel="icon" type="image/png" href="Logo.png">
 
     <style>
-        :root {
-            --bg-void: #07090d;
-            --panel-bg: #0f141c;
-            --panel-border: #233042;
-            --gold: #d4af37;
-            --gold-soft: #c0b090;
-            --accent-blue: #38bdf8;
-            --accent-red: #ef4444;
-        }
-
         * {
             margin: 0;
             padding: 0;
@@ -33,7 +23,7 @@
         }
 
         body {
-            background-color: var(--bg-void);
+            background-color: #0a0a0f;
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -47,51 +37,76 @@
         .app-container {
             width: 100%;
             max-width: 420px;
-            background: linear-gradient(145deg, #151b26, #0b0e14);
+            background: linear-gradient(145deg, #1a1a24, #0d0d12);
             border-radius: 40px;
             padding: 24px 20px 32px;
-            box-shadow: 0 25px 50px -8px rgba(0,0,0,0.92), inset 0 0 0 1px rgba(212,175,55,0.18);
+            box-shadow: 0 25px 50px -8px rgba(0,0,0,0.9), inset 0 0 0 1px rgba(255,215,0,0.15);
             position: relative;
             overflow: hidden;
             min-height: 700px;
-            border: 1px solid var(--panel-border);
+            border: 1px solid #2a2a3a;
             display: flex;
             flex-direction: column;
             transition: max-width 0.25s ease, border-radius 0.25s ease;
         }
 
-        .app-container.wide-mode {
+        .app-container.quadrant-wide {
             max-width: 1180px;
             min-height: 82vh;
-            border-radius: 22px;
+            border-radius: 24px;
             padding: 18px 20px 26px;
         }
 
         @media (orientation: landscape) and (max-height: 600px) {
             .app-container {
-                max-width: 920px;
+                max-width: 600px;
                 min-height: auto;
                 padding: 16px;
                 border-radius: 20px;
             }
-            #home-screen { min-height: auto; padding: 20px 0; }
-            .dragon-image-wrapper { width: 150px; height: 150px; margin-bottom: 15px; }
-            .icon-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
-            .icon-item { min-height: 100px; padding: 10px 5px; }
-            .icon-emoji { font-size: 3rem; margin-bottom: 4px; }
-            .icon-label { font-size: 0.7rem; letter-spacing: 1px; padding: 3px 10px; }
-            .clave-pda-bg { position: relative; bottom: auto; margin-top: 15px; font-size: 1.4rem; }
-        }
 
-        .screen {
-            display: none;
-        }
+            #home-screen {
+                min-height: auto;
+                padding: 20px 0;
+            }
 
-        .screen.is-active {
-            display: flex;
+            .dragon-image-wrapper {
+                width: 150px;
+                height: 150px;
+                margin-bottom: 15px;
+            }
+
+            .icon-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+            }
+
+            .icon-item {
+                min-height: 100px;
+                padding: 10px 5px;
+            }
+
+            .icon-emoji {
+                font-size: 3rem;
+                margin-bottom: 4px;
+            }
+
+            .icon-label {
+                font-size: 0.7rem;
+                letter-spacing: 1px;
+                padding: 3px 10px;
+            }
+
+            .clave-pda-bg {
+                position: relative;
+                bottom: auto;
+                margin-top: 15px;
+                font-size: 1.4rem;
+            }
         }
 
         #home-screen {
+            display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
@@ -101,7 +116,9 @@
             transition: opacity 0.4s ease, transform 0.3s ease;
         }
 
-        #home-screen:active { transform: scale(0.97); }
+        #home-screen:active {
+            transform: scale(0.97);
+        }
 
         .dragon-image-wrapper {
             width: 260px;
@@ -109,34 +126,51 @@
             border-radius: 50%;
             overflow: hidden;
             position: relative;
-            box-shadow: 0 0 60px rgba(255, 0, 0, 0.55), 0 0 120px rgba(255, 0, 0, 0.25), inset 0 0 60px rgba(0,0,0,0.9);
+            box-shadow:
+                0 0 60px rgba(255, 0, 0, 0.6),
+                0 0 120px rgba(255, 0, 0, 0.3),
+                inset 0 0 60px rgba(0,0,0,0.9);
             border: 3px solid #ff2200;
             margin-bottom: 30px;
-            background-color: #000;
+            background-color: #000000;
             animation: dragonPulse 2s ease-in-out infinite;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
-        .dragon-image-wrapper img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .dragon-fallback { font-size: 6rem; filter: drop-shadow(0 0 20px rgba(255,0,0,0.8)); }
+        .dragon-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .dragon-fallback {
+            font-size: 6rem;
+            filter: drop-shadow(0 0 20px rgba(255,0,0,0.8));
+        }
 
         .home-text {
-            color: #8f856b;
+            color: #8a7a5a;
             font-size: 1.2rem;
             font-weight: 300;
             letter-spacing: 3px;
             text-transform: uppercase;
             margin-top: 10px;
-            border-top: 1px solid #253042;
+            border-top: 1px solid #2a1a0a;
             padding-top: 20px;
             width: 80%;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.8);
         }
 
-        .home-text span { color: #ff2200; font-weight: 700; }
+        .home-text span {
+            color: #ff2200;
+            font-weight: 700;
+        }
 
         #menu-screen, #conferencies-screen, #quadrant-screen {
+            display: none;
             flex-direction: column;
             gap: 14px;
             padding: 10px 0 70px;
@@ -146,47 +180,66 @@
         .icon-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 14px;
+            gap: 16px;
             margin-top: 5px;
         }
 
         .icon-item {
-            background: linear-gradient(145deg, #161d29, #0c1017);
+            background: linear-gradient(145deg, #1a1a22, #0d0d12);
             border-radius: 24px;
             padding: 18px 8px;
             text-align: center;
-            color: #cbd5e1;
-            border: 1px solid #263447;
-            box-shadow: 0 8px 0 #05070b, 0 12px 25px rgba(0,0,0,0.8);
+            text-decoration: none;
+            color: #ccc;
+            border: 1px solid #2a2a3a;
+            box-shadow: 0 8px 0 #050508, 0 12px 25px rgba(0,0,0,0.8);
             transition: all 0.1s ease;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            min-height: 118px;
+            min-height: 120px;
             cursor: pointer;
         }
 
-        .icon-item.full-width { grid-column: span 2; min-height: 102px; padding: 14px 8px; }
-        .icon-item:active { transform: translateY(5px); box-shadow: 0 3px 0 #05070b; }
-        .icon-emoji { font-size: 3.3rem; margin-bottom: 6px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.6)); }
-        .icon-item.full-width .icon-emoji { font-size: 2.9rem; margin-bottom: 4px; }
+        .icon-item.full-width {
+            grid-column: span 2;
+            min-height: 105px;
+            padding: 14px 8px;
+        }
+
+        .icon-item:active {
+            transform: translateY(5px);
+            box-shadow: 0 3px 0 #050508;
+        }
+
+        .icon-emoji {
+            font-size: 3.6rem;
+            margin-bottom: 6px;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.6));
+        }
+
+        .icon-item.full-width .icon-emoji {
+            font-size: 3.2rem;
+            margin-bottom: 4px;
+        }
 
         .icon-label {
             font-size: 0.78rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 1.5px;
-            background: rgba(56, 189, 248, 0.06);
+            background: rgba(255,255,255,0.04);
             padding: 4px 14px;
             border-radius: 30px;
-            border: 1px solid rgba(212, 175, 55, 0.35);
-            color: #e2d5b5;
+            border: 1px solid #3a3a4a;
+            color: #c0b090;
+            text-shadow: 0 0 10px rgba(200,180,100,0.1);
         }
 
         /* CONFERÈNCIES */
         .conferencies-header {
-            color: var(--gold-soft);
+            color: #c0b090;
             font-size: 0.9rem;
             font-weight: 700;
             letter-spacing: 2px;
@@ -195,316 +248,364 @@
         }
 
         .dropdown-box {
-            background: linear-gradient(145deg, #161d29, #0c1017);
-            border: 1px solid #263447;
+            background: linear-gradient(145deg, #1a1a22, #0d0d12);
+            border: 1px solid #2a2a3a;
             border-radius: 20px;
             overflow: hidden;
-            box-shadow: 0 8px 0 #05070b, 0 12px 25px rgba(0,0,0,0.75);
+            box-shadow: 0 8px 0 #050508, 0 12px 25px rgba(0,0,0,0.75);
         }
 
         .dropdown-toggle {
-            width: 100%; background: transparent; border: none; color: #e2d5b5;
-            padding: 16px 18px; font-size: 1rem; font-weight: 700; letter-spacing: 1px;
-            display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: #e2d5b5;
+            padding: 16px 18px;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
         }
 
-        .dropdown-list { display: none; max-height: 320px; overflow-y: auto; -webkit-overflow-scrolling: touch; border-top: 1px solid #263447; }
-        .dropdown-box.open .dropdown-list { display: block; }
-        .dropdown-option { width: 100%; background: transparent; border: none; border-bottom: 1px solid rgba(255,255,255,0.05); color: #c0b090; padding: 14px 18px; text-align: left; font-size: 0.98rem; cursor: pointer; }
-        .dropdown-option.selected { background: rgba(255, 255, 51, 0.08); color: #ffff33; font-weight: 700; }
+        .dropdown-list {
+            display: none;
+            max-height: 320px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            border-top: 1px solid #2a2a3a;
+        }
+
+        .dropdown-box.open .dropdown-list {
+            display: block;
+        }
+
+        .dropdown-option {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            color: #c0b090;
+            padding: 14px 18px;
+            text-align: left;
+            font-size: 0.98rem;
+            cursor: pointer;
+        }
+
+        .dropdown-option:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-option.selected {
+            background: rgba(255, 255, 51, 0.08);
+            color: #ffff33;
+            font-weight: 700;
+        }
 
         .detalle-icono {
-            display: none; margin-top: 6px; background: linear-gradient(145deg, #161d29, #0c1017);
-            border: 1px solid var(--gold); border-radius: 24px; padding: 22px 18px; text-align: center;
+            display: none;
+            margin-top: 6px;
+            background: linear-gradient(145deg, #1a1a22, #0d0d12);
+            border: 1px solid #c4a030;
+            border-radius: 24px;
+            padding: 22px 18px;
+            text-align: center;
+            box-shadow: 0 8px 0 #050508, 0 12px 25px rgba(0,0,0,0.8);
         }
-        .detalle-icono.visible { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-        .detalle-emoji { font-size: 3.2rem; }
-        .detalle-nombre { font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-soft); }
-        .detalle-valor { font-size: 1.45rem; font-weight: 700; color: #ffff33; font-family: 'Courier New', monospace; }
 
-        /* QUADRANT TÁCTICO POLICIAL */
-        .quadrant-topbar {
+        .detalle-icono.visible {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .detalle-emoji {
+            font-size: 3.2rem;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.6));
+        }
+
+        .detalle-nombre {
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #c0b090;
+        }
+
+        .detalle-valor {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: #ffff33;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 1.5px;
+            text-shadow: 0 0 15px rgba(255, 255, 51, 0.35);
+            word-break: break-word;
+        }
+
+        /* QUADRANT HORIZONTAL */
+        .quadrant-toolbar {
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 10px;
-            background: rgba(12, 18, 28, 0.9);
-            border: 1px solid #28384f;
+            gap: 8px;
+            background: #12151f;
+            border: 1px solid #2b3245;
             border-radius: 16px;
-            padding: 10px 14px;
+            padding: 10px 12px;
         }
 
-        .quadrant-title-group {
+        .quadrant-toolbar-left {
             display: flex;
             align-items: center;
             gap: 10px;
+            flex-wrap: wrap;
         }
 
-        .badge-unitat {
-            background: linear-gradient(90deg, #1d4ed8, #0f172a);
-            border: 1px solid #38bdf8;
-            color: #e0f2fe;
-            font-size: 0.72rem;
+        .quadrant-badge {
+            font-size: 0.78rem;
             font-weight: 800;
-            letter-spacing: 2px;
+            letter-spacing: 1.6px;
+            color: #f8fafc;
+            background: #1d2942;
+            border: 1px solid #3b82f6;
             padding: 4px 10px;
             border-radius: 999px;
-            text-transform: uppercase;
         }
 
-        .quadrant-title {
-            color: #f8fafc;
-            font-size: 1.05rem;
-            font-weight: 800;
-            letter-spacing: 2px;
-        }
-
-        .quadrant-controls {
+        .quadrant-actions {
             display: flex;
-            flex-wrap: wrap;
             gap: 8px;
+            flex-wrap: wrap;
         }
 
-        .btn-tactic {
-            background: #131c29;
+        .q-btn {
+            background: #191f2e;
             color: #e2e8f0;
-            border: 1px solid #334661;
+            border: 1px solid #34415c;
             border-radius: 10px;
-            padding: 7px 11px;
-            font-size: 0.75rem;
+            padding: 6px 10px;
+            font-size: 0.74rem;
             font-weight: 700;
-            letter-spacing: 0.8px;
             text-transform: uppercase;
             cursor: pointer;
         }
 
-        .btn-tactic:hover { border-color: var(--gold); color: #fef08a; }
-        .btn-tactic.danger { border-color: rgba(239, 68, 68, 0.6); color: #fca5a5; }
-
-        .quadrant-stage-wrap {
-            position: relative;
-            background: radial-gradient(circle at top, #132033, #090d14 75%);
-            border: 1px solid #25364d;
-            border-radius: 18px;
-            padding: 12px;
-            overflow: auto;
-            -webkit-overflow-scrolling: touch;
-            min-height: 460px;
+        .q-btn.danger {
+            border-color: rgba(239, 68, 68, 0.65);
+            color: #fca5a5;
         }
 
-        .quadrant-stage-wrap.force-landscape {
+        .quadrant-viewport {
+            position: relative;
+            background: #090b10;
+            border: 1px solid #2a3348;
+            border-radius: 16px;
+            padding: 10px;
+            overflow: auto;
+            -webkit-overflow-scrolling: touch;
+            min-height: 440px;
+        }
+
+        .quadrant-viewport.rotated {
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 540px;
         }
 
-        .quadrant-board {
+        .quadrant-canvas {
             width: 100%;
             min-width: 920px;
             transition: transform 0.25s ease;
         }
 
-        .quadrant-stage-wrap.force-landscape .quadrant-board {
-            width: 660px;
-            min-width: 660px;
+        .quadrant-viewport.rotated .quadrant-canvas {
+            width: 650px;
+            min-width: 650px;
             transform: rotate(90deg);
-            transform-origin: center center;
             margin: 130px 0;
         }
 
-        .months-grid {
+        .q-months-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
+            gap: 10px;
         }
 
-        .month-card {
-            background: rgba(15, 23, 36, 0.92);
-            border: 1px solid #27374e;
+        .q-month-card {
+            background: #10141f;
+            border: 1px solid #273147;
             border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.45);
         }
 
-        .month-header {
-            background: linear-gradient(90deg, rgba(30, 58, 138, 0.55), rgba(15, 23, 42, 0.9));
-            border-bottom: 1px solid #334a69;
+        .q-month-title {
+            background: #182236;
+            color: #e2e8f0;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 1px;
             padding: 6px 8px;
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            font-size: 0.72rem;
-            font-weight: 800;
-            letter-spacing: 1px;
-            color: #e2e8f0;
-            text-transform: uppercase;
+            border-bottom: 1px solid #2b3852;
         }
 
-        .month-hours {
-            color: var(--gold);
-            font-family: 'Courier New', monospace;
-            font-size: 0.68rem;
+        .q-month-title span:last-child {
+            color: #facc15;
+            font-family: monospace;
         }
 
-        .month-table {
+        .q-table {
             width: 100%;
             border-collapse: collapse;
             table-layout: fixed;
         }
 
-        .month-table th {
-            font-size: 0.62rem;
+        .q-table th {
+            font-size: 0.6rem;
             color: #94a3b8;
-            padding: 4px 0;
-            border-bottom: 1px solid #1e2d42;
-            background: #0b111b;
+            background: #0c1018;
+            padding: 3px 0;
+            border-bottom: 1px solid #1e283a;
         }
 
-        .shift-col {
+        .q-shift {
             width: 17%;
-            font-size: 0.58rem;
+            font-size: 0.56rem;
             font-weight: 800;
             color: #93c5fd;
-            background: #0d1522;
+            background: #0d131f;
             text-align: center;
-            border-right: 1px solid #1e2d42;
-            border-bottom: 1px solid #1a273a;
-            padding: 2px;
+            border-right: 1px solid #1e283a;
+            border-bottom: 1px solid #1a2333;
         }
 
-        .day-cell {
-            height: 27px;
-            border: 1px solid #1b283b;
+        .q-day {
+            height: 26px;
+            border: 1px solid #1c2638;
             text-align: center;
             vertical-align: middle;
-            font-size: 0.68rem;
+            font-size: 0.67rem;
             font-weight: 700;
             color: #cbd5e1;
-            background: #0f1724;
+            background: #121824; /* colores reseteados */
             cursor: pointer;
             position: relative;
             user-select: none;
-            transition: transform 0.08s ease, background 0.15s ease;
         }
 
-        .day-cell:hover {
-            background: #1a2940;
-            color: #fff;
-            z-index: 2;
-        }
-
-        .day-cell.empty-cell {
-            background: #090d14;
+        .q-day.empty {
+            background: #090c12;
             cursor: default;
             pointer-events: none;
         }
 
-        .day-cell.marked::after {
+        .q-day.marked::after {
             content: '';
             position: absolute;
             inset: 1px;
-            border: 2.5px solid var(--mark-color, #38bdf8);
+            border: 2.5px solid var(--q-color, #38bdf8);
             border-radius: 3px;
-            box-shadow: inset 0 0 0 1px rgba(0,0,0,0.65), 0 0 8px var(--mark-color, #38bdf8);
+            box-shadow: inset 0 0 0 1px rgba(0,0,0,0.7), 0 0 8px var(--q-color, #38bdf8);
             pointer-events: none;
         }
 
-        .day-cell.has-note::before {
+        .q-day.has-note::before {
             content: '•';
             position: absolute;
-            top: -2px;
+            top: -3px;
             right: 2px;
-            font-size: 0.78rem;
-            color: var(--mark-color, #facc15);
+            font-size: 0.8rem;
+            color: var(--q-color, #facc15);
             line-height: 1;
         }
 
-        /* MODAL DE NOTA Y COLOR */
-        .note-modal-backdrop {
+        /* MODAL DE RECORDATORIO / NOTA */
+        .q-modal-backdrop {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(2, 6, 12, 0.82);
-            backdrop-filter: blur(4px);
-            z-index: 999;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 9999;
             justify-content: center;
             align-items: center;
             padding: 16px;
         }
 
-        .note-modal-backdrop.open { display: flex; }
-
-        .note-modal {
-            width: 100%;
-            max-width: 390px;
-            background: linear-gradient(160deg, #131c2b, #0a0f18);
-            border: 1px solid #38bdf8;
-            border-radius: 20px;
-            padding: 20px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.9);
-            color: #f1f5f9;
+        .q-modal-backdrop.open {
+            display: flex;
         }
 
-        .note-modal h3 {
+        .q-modal {
+            width: 100%;
+            max-width: 390px;
+            background: #121622;
+            border: 1px solid #c4a030;
+            border-radius: 20px;
+            padding: 18px;
+            color: #f1f5f9;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.9);
+        }
+
+        .q-modal h3 {
             font-size: 0.95rem;
             letter-spacing: 1.5px;
-            text-transform: uppercase;
-            color: #7dd3fc;
+            color: #facc15;
             margin-bottom: 4px;
         }
 
-        .note-modal .sub {
+        .q-modal .meta {
             font-size: 0.78rem;
             color: #94a3b8;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
-        .color-picker-row {
+        .q-colors {
             display: flex;
-            flex-wrap: wrap;
             gap: 8px;
-            margin-bottom: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
         }
 
-        .color-swatch {
-            width: 32px;
-            height: 32px;
+        .q-swatch {
+            width: 30px;
+            height: 30px;
             border-radius: 8px;
             border: 2px solid transparent;
             cursor: pointer;
-            position: relative;
         }
 
-        .color-swatch.active {
+        .q-swatch.active {
             border-color: #ffffff;
             transform: scale(1.1);
-            box-shadow: 0 0 10px rgba(255,255,255,0.5);
         }
 
-        .note-modal textarea {
+        .q-modal textarea {
             width: 100%;
             min-height: 92px;
-            background: #070b12;
-            border: 1px solid #2b3e59;
+            background: #090c13;
+            border: 1px solid #2b3852;
             border-radius: 12px;
             padding: 10px 12px;
-            color: #f8fafc;
-            font-size: 0.9rem;
+            color: #fff;
+            font-size: 0.92rem;
             resize: vertical;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
-        .modal-actions {
+        .q-modal-actions {
             display: flex;
-            justify-content: space-between;
             gap: 8px;
+            justify-content: space-between;
         }
 
-        .btn-save {
+        .q-save {
             flex: 1;
-            background: linear-gradient(90deg, #2563eb, #0284c7);
+            background: #2563eb;
             color: #fff;
             border: none;
             border-radius: 10px;
@@ -513,8 +614,8 @@
             cursor: pointer;
         }
 
-        .btn-clear {
-            background: rgba(239, 68, 68, 0.16);
+        .q-del {
+            background: rgba(239, 68, 68, 0.18);
             color: #fca5a5;
             border: 1px solid rgba(239, 68, 68, 0.5);
             border-radius: 10px;
@@ -523,7 +624,7 @@
             cursor: pointer;
         }
 
-        .btn-cancel {
+        .q-close {
             background: #1e293b;
             color: #cbd5e1;
             border: 1px solid #334155;
@@ -535,11 +636,11 @@
 
         .clave-pda-bg {
             position: absolute;
-            bottom: 16px;
+            bottom: 20px;
             left: 0;
             width: 100%;
             text-align: center;
-            font-size: 1.5rem;
+            font-size: 1.8rem;
             font-weight: 700;
             color: #ffff33;
             opacity: 0.85;
@@ -548,25 +649,37 @@
             text-shadow: 0 0 25px rgba(255,255,100,0.4);
             pointer-events: none;
             font-family: 'Courier New', monospace;
+            transform: none;
         }
 
         .back-btn {
             background: none;
             border: none;
-            color: #94a3b8;
-            font-size: 1.35rem;
+            color: #8a7a5a;
+            font-size: 1.6rem;
+            padding-bottom: 6px;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            font-weight: 600;
+            gap: 10px;
+            font-weight: 300;
+            transition: 0.2s;
+            align-self: flex-start;
         }
 
-        .back-btn:hover { color: var(--gold); }
+        .back-btn:hover {
+            color: #c4a030;
+        }
 
         @keyframes dragonPulse {
-            0%, 100% { filter: drop-shadow(0 0 30px rgba(255,0,0,0.3)); transform: scale(1); }
-            50% { filter: drop-shadow(0 0 80px rgba(255,0,0,0.8)); transform: scale(1.03); }
+            0%, 100% {
+                filter: drop-shadow(0 0 30px rgba(255,0,0,0.3));
+                transform: scale(1);
+            }
+            50% {
+                filter: drop-shadow(0 0 80px rgba(255,0,0,0.8));
+                transform: scale(1.03);
+            }
         }
     </style>
 </head>
@@ -575,18 +688,20 @@
     <div class="app-container" id="appContainer">
 
         <!-- PANTALLA INICI -->
-        <div id="home-screen" class="screen is-active">
+        <div id="home-screen">
             <div class="dragon-image-wrapper" id="dragonWrapper">
                 <img src="ojo_dragon.jpg" alt="Ull de drac" id="dragonImage" onerror="showDragonFallback()">
             </div>
+
             <div class="home-text">🔮 Toca per <span>accedir</span></div>
-            <div style="margin-top: 30px; font-size: 0.7rem; color: rgba(200,180,100,0.22); letter-spacing: 4px; font-family: monospace;">
+
+            <div style="margin-top: 30px; font-size: 0.7rem; color: rgba(200,180,100,0.15); letter-spacing: 4px; font-family: monospace;">
                 CLAU PDA 8008206
             </div>
         </div>
 
         <!-- PANTALLA MENÚ -->
-        <div id="menu-screen" class="screen">
+        <div id="menu-screen">
             <button class="back-btn" id="backBtn">← <span>Tornar</span></button>
 
             <div class="icon-grid">
@@ -616,7 +731,7 @@
                 </div>
 
                 <div class="icon-item" id="openQuadrantBtn">
-                    <div class="icon-emoji">🗓️</div>
+                    <div class="icon-emoji">📅</div>
                     <div class="icon-label">QUADRANT</div>
                 </div>
             </div>
@@ -625,9 +740,11 @@
         </div>
 
         <!-- PANTALLA CONFERÈNCIES -->
-        <div id="conferencies-screen" class="screen">
+        <div id="conferencies-screen">
             <button class="back-btn" id="backToMenuBtn">← <span>Tornar</span></button>
+
             <div class="conferencies-header">CONFERÈNCIES</div>
+
             <div class="dropdown-box" id="conferenciesDropdown">
                 <button type="button" class="dropdown-toggle" id="dropdownToggleBtn">
                     <span id="dropdownSelectedLabel">Selecciona un nom...</span>
@@ -635,50 +752,49 @@
                 </button>
                 <div class="dropdown-list" id="conferenciesList"></div>
             </div>
+
             <div class="detalle-icono" id="detalleIcono">
                 <div class="detalle-emoji">📟</div>
                 <div class="detalle-nombre" id="detalleNombre"></div>
                 <div class="detalle-valor" id="detalleValor"></div>
             </div>
+
             <div class="clave-pda-bg">CLAU PDA 8008206</div>
         </div>
 
         <!-- PANTALLA QUADRANT -->
-        <div id="quadrant-screen" class="screen">
-            <div class="quadrant-topbar">
-                <div class="quadrant-title-group">
+        <div id="quadrant-screen">
+            <div class="quadrant-toolbar">
+                <div class="quadrant-toolbar-left">
                     <button class="back-btn" id="backFromQuadrantBtn">← <span>Menú</span></button>
-                    <span class="badge-unitat">BRIMO · UNITAT 4</span>
-                    <span class="quadrant-title">QUADRANT 2027/28</span>
+                    <span class="quadrant-badge">UNITAT 4 2027/28</span>
                 </div>
-                <div class="quadrant-controls">
-                    <button type="button" class="btn-tactic" id="toggleRotateBtn">↻ Forçar Horitzontal</button>
-                    <button type="button" class="btn-tactic danger" id="clearAllMarksBtn">Esborrar notes</button>
+                <div class="quadrant-actions">
+                    <button type="button" class="q-btn" id="rotateQuadrantBtn">↻ Rotar Horitzontal</button>
+                    <button type="button" class="q-btn danger" id="clearQuadrantBtn">Esborrar notes</button>
                 </div>
             </div>
 
-            <div class="quadrant-stage-wrap" id="quadrantStageWrap">
-                <div class="quadrant-board" id="quadrantBoard">
-                    <div class="months-grid" id="monthsGrid"></div>
+            <div class="quadrant-viewport" id="quadrantViewport">
+                <div class="quadrant-canvas">
+                    <div class="q-months-grid" id="qMonthsGrid"></div>
                 </div>
             </div>
         </div>
+
     </div>
 
-    <!-- MODAL NOTA + MARCO DE COLOR -->
-    <div class="note-modal-backdrop" id="noteModalBackdrop">
-        <div class="note-modal">
-            <h3 id="modalDateTitle">DATA</h3>
-            <div class="sub" id="modalShiftSub">Torn · Guarda local al dispositiu</div>
-
-            <div class="color-picker-row" id="colorPickerRow"></div>
-
-            <textarea id="noteTextarea" placeholder="Escriu aquí la teva nota per a aquesta data..."></textarea>
-
-            <div class="modal-actions">
-                <button type="button" class="btn-clear" id="deleteNoteBtn">Esborrar</button>
-                <button type="button" class="btn-cancel" id="cancelNoteBtn">Tancar</button>
-                <button type="button" class="btn-save" id="saveNoteBtn">Guardar</button>
+    <!-- MODAL DE NOTA / RECORDATORI -->
+    <div class="q-modal-backdrop" id="qModalBackdrop">
+        <div class="q-modal">
+            <h3 id="qModalTitle">DATA</h3>
+            <div class="meta" id="qModalMeta">Recordatori local</div>
+            <div class="q-colors" id="qColors"></div>
+            <textarea id="qNoteInput" placeholder="Escriu aquí el teu recordatori..."></textarea>
+            <div class="q-modal-actions">
+                <button type="button" class="q-del" id="qDeleteBtn">Esborrar</button>
+                <button type="button" class="q-close" id="qCloseBtn">Tancar</button>
+                <button type="button" class="q-save" id="qSaveBtn">Guardar</button>
             </div>
         </div>
     </div>
@@ -853,8 +969,8 @@
             ]}
         ];
 
-        const QUADRANT_STORAGE_KEY = 'brimo_quadrant_notes_v1';
-        const COLOR_PALETTE = ['#38bdf8', '#22c55e', '#facc15', '#f97316', '#ef4444', '#a855f7', '#ec4899'];
+        const STORAGE_KEY = 'brimo_quadrant_notes_v1';
+        const COLORS = ['#38bdf8', '#22c55e', '#facc15', '#f97316', '#ef4444', '#a855f7'];
 
         const appContainer = document.getElementById('appContainer');
         const homeScreen = document.getElementById('home-screen');
@@ -862,12 +978,19 @@
         const conferenciesScreen = document.getElementById('conferencies-screen');
         const quadrantScreen = document.getElementById('quadrant-screen');
 
-        function showScreen(target) {
-            [homeScreen, menuScreen, conferenciesScreen, quadrantScreen].forEach(el => {
-                el.classList.remove('is-active');
-            });
-            target.classList.add('is-active');
-            appContainer.classList.toggle('wide-mode', target === quadrantScreen);
+        function setScreen(target) {
+            homeScreen.style.display = 'none';
+            menuScreen.style.display = 'none';
+            conferenciesScreen.style.display = 'none';
+            quadrantScreen.style.display = 'none';
+
+            if (target === homeScreen) {
+                homeScreen.style.display = 'flex';
+            } else {
+                target.style.display = 'flex';
+            }
+
+            appContainer.classList.toggle('quadrant-wide', target === quadrantScreen);
             if (target === quadrantScreen && screen.orientation && screen.orientation.lock) {
                 screen.orientation.lock('landscape').catch(() => {});
             }
@@ -879,14 +1002,14 @@
             wrapper.innerHTML = '<div class="dragon-fallback">🐉</div>';
         }
 
-        homeScreen.addEventListener('click', () => showScreen(menuScreen));
-        document.getElementById('backBtn').addEventListener('click', () => showScreen(homeScreen));
-        document.getElementById('backToMenuBtn').addEventListener('click', () => showScreen(menuScreen));
-        document.getElementById('backFromQuadrantBtn').addEventListener('click', () => showScreen(menuScreen));
-        document.getElementById('openConferenciesBtn').addEventListener('click', () => showScreen(conferenciesScreen));
+        homeScreen.addEventListener('click', () => setScreen(menuScreen));
+        document.getElementById('backBtn').addEventListener('click', () => setScreen(homeScreen));
+        document.getElementById('backToMenuBtn').addEventListener('click', () => setScreen(menuScreen));
+        document.getElementById('backFromQuadrantBtn').addEventListener('click', () => setScreen(menuScreen));
+        document.getElementById('openConferenciesBtn').addEventListener('click', () => setScreen(conferenciesScreen));
         document.getElementById('openQuadrantBtn').addEventListener('click', () => {
             renderQuadrant();
-            showScreen(quadrantScreen);
+            setScreen(quadrantScreen);
         });
 
         document.querySelectorAll('.external-link').forEach(item => {
@@ -906,7 +1029,7 @@
 
         dropdownToggleBtn.addEventListener('click', () => dropdownBox.classList.toggle('open'));
 
-        CONFERENCIES_DATA.forEach((item, idx) => {
+        CONFERENCIES_DATA.forEach(item => {
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'dropdown-option';
@@ -920,137 +1043,139 @@
                 detalleValor.textContent = item.izquierda;
                 detalleIcono.classList.add('visible');
             });
-            if (idx === 0) btn.dataset.first = '1';
             dropdownList.appendChild(btn);
         });
 
-        function loadQuadrantNotes() {
-            try { return JSON.parse(localStorage.getItem(QUADRANT_STORAGE_KEY) || '{}'); }
+        function readNotes() {
+            try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
             catch { return {}; }
         }
 
-        function saveQuadrantNotes(data) {
-            localStorage.setItem(QUADRANT_STORAGE_KEY, JSON.stringify(data));
+        function writeNotes(data) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
         }
 
-        let activeCellKey = null;
-        let selectedColor = COLOR_PALETTE[0];
+        let currentKey = null;
+        let currentColor = COLORS[0];
 
-        const modalBackdrop = document.getElementById('noteModalBackdrop');
-        const modalDateTitle = document.getElementById('modalDateTitle');
-        const modalShiftSub = document.getElementById('modalShiftSub');
-        const noteTextarea = document.getElementById('noteTextarea');
-        const colorPickerRow = document.getElementById('colorPickerRow');
+        const qModalBackdrop = document.getElementById('qModalBackdrop');
+        const qModalTitle = document.getElementById('qModalTitle');
+        const qModalMeta = document.getElementById('qModalMeta');
+        const qColors = document.getElementById('qColors');
+        const qNoteInput = document.getElementById('qNoteInput');
 
-        function buildColorPicker() {
-            colorPickerRow.innerHTML = '';
-            COLOR_PALETTE.forEach(hex => {
-                const swatch = document.createElement('button');
-                swatch.type = 'button';
-                swatch.className = 'color-swatch' + (hex === selectedColor ? ' active' : '');
-                swatch.style.background = hex;
-                swatch.addEventListener('click', () => {
-                    selectedColor = hex;
-                    buildColorPicker();
+        function renderColorSwatches() {
+            qColors.innerHTML = '';
+            COLORS.forEach(hex => {
+                const el = document.createElement('button');
+                el.type = 'button';
+                el.className = 'q-swatch' + (hex === currentColor ? ' active' : '');
+                el.style.background = hex;
+                el.addEventListener('click', () => {
+                    currentColor = hex;
+                    renderColorSwatches();
                 });
-                colorPickerRow.appendChild(swatch);
+                qColors.appendChild(el);
             });
         }
 
-        function openNoteModal(key, labelText, shift) {
-            activeCellKey = key;
-            const notes = loadQuadrantNotes();
-            const entry = notes[key] || {};
-            selectedColor = entry.color || COLOR_PALETTE[0];
-            noteTextarea.value = entry.note || '';
-            modalDateTitle.textContent = labelText;
-            modalShiftSub.textContent = `Torn ${shift} · Guardat només en aquest dispositiu`;
-            buildColorPicker();
-            modalBackdrop.classList.add('open');
+        function openDayModal(key, title, shift) {
+            currentKey = key;
+            const notes = readNotes();
+            const item = notes[key] || {};
+            currentColor = item.color || COLORS[0];
+            qNoteInput.value = item.note || '';
+            qModalTitle.textContent = title;
+            qModalMeta.textContent = `Torn ${shift} · Guardat només en aquest mòbil`;
+            renderColorSwatches();
+            qModalBackdrop.classList.add('open');
         }
 
-        function closeNoteModal() {
-            modalBackdrop.classList.remove('open');
-            activeCellKey = null;
+        function closeDayModal() {
+            qModalBackdrop.classList.remove('open');
+            currentKey = null;
         }
 
-        document.getElementById('cancelNoteBtn').addEventListener('click', closeNoteModal);
+        document.getElementById('qCloseBtn').addEventListener('click', closeDayModal);
 
-        document.getElementById('saveNoteBtn').addEventListener('click', () => {
-            if (!activeCellKey) return;
-            const notes = loadQuadrantNotes();
-            const noteText = noteTextarea.value.trim();
-            notes[activeCellKey] = { note: noteText, color: selectedColor };
-            saveQuadrantNotes(notes);
-            closeNoteModal();
+        document.getElementById('qSaveBtn').addEventListener('click', () => {
+            if (!currentKey) return;
+            const notes = readNotes();
+            const text = qNoteInput.value.trim();
+            if (!text) {
+                delete notes[currentKey];
+            } else {
+                notes[currentKey] = { note: text, color: currentColor };
+            }
+            writeNotes(notes);
+            closeDayModal();
             renderQuadrant();
         });
 
-        document.getElementById('deleteNoteBtn').addEventListener('click', () => {
-            if (!activeCellKey) return;
-            const notes = loadQuadrantNotes();
-            delete notes[activeCellKey];
-            saveQuadrantNotes(notes);
-            closeNoteModal();
+        document.getElementById('qDeleteBtn').addEventListener('click', () => {
+            if (!currentKey) return;
+            const notes = readNotes();
+            delete notes[currentKey];
+            writeNotes(notes);
+            closeDayModal();
             renderQuadrant();
         });
 
-        document.getElementById('clearAllMarksBtn').addEventListener('click', () => {
-            if (confirm('Segur que vols esborrar totes les notes i marcs de color del teu mòbil?')) {
-                localStorage.removeItem(QUADRANT_STORAGE_KEY);
+        document.getElementById('clearQuadrantBtn').addEventListener('click', () => {
+            if (confirm('Esborrar totes les notes i marques del quadrant?')) {
+                localStorage.removeItem(STORAGE_KEY);
                 renderQuadrant();
             }
         });
 
-        document.getElementById('toggleRotateBtn').addEventListener('click', () => {
-            document.getElementById('quadrantStageWrap').classList.toggle('force-landscape');
+        document.getElementById('rotateQuadrantBtn').addEventListener('click', () => {
+            document.getElementById('quadrantViewport').classList.toggle('rotated');
         });
 
         function renderQuadrant() {
-            const grid = document.getElementById('monthsGrid');
-            const notes = loadQuadrantNotes();
+            const grid = document.getElementById('qMonthsGrid');
+            const notes = readNotes();
             grid.innerHTML = '';
-            const weekdays = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+            const daysHeader = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
 
             QUADRANT_MONTHS.forEach(month => {
                 const card = document.createElement('div');
-                card.className = 'month-card';
+                card.className = 'q-month-card';
                 card.innerHTML = `
-                    <div class="month-header">
+                    <div class="q-month-title">
                         <span>${month.label}</span>
-                        <span class="month-hours">${month.hours}</span>
+                        <span>${month.hours}</span>
                     </div>
                 `;
 
                 const table = document.createElement('table');
-                table.className = 'month-table';
-                table.innerHTML = `<thead><tr><th class="shift-col">T</th>${weekdays.map(d => `<th>${d}</th>`).join('')}</tr></thead>`;
+                table.className = 'q-table';
+                table.innerHTML = `<thead><tr><th class="q-shift">T</th>${daysHeader.map(d => `<th>${d}</th>`).join('')}</tr></thead>`;
 
                 const tbody = document.createElement('tbody');
                 month.rows.forEach(row => {
                     const tr = document.createElement('tr');
                     const shiftTd = document.createElement('td');
-                    shiftTd.className = 'shift-col';
+                    shiftTd.className = 'q-shift';
                     shiftTd.textContent = row.shift;
                     tr.appendChild(shiftTd);
 
-                    row.days.forEach((day, dIdx) => {
+                    row.days.forEach((day, idx) => {
                         const td = document.createElement('td');
                         if (!day) {
-                            td.className = 'day-cell empty-cell';
+                            td.className = 'q-day empty';
                         } else {
-                            td.className = 'day-cell';
+                            td.className = 'q-day';
                             td.textContent = day;
-                            const key = `${month.id}-D${String(day).padStart(2, '0')}`;
+                            const key = `${month.id}-${row.shift}-D${String(day).padStart(2, '0')}`;
                             const entry = notes[key];
-                            if (entry) {
-                                td.classList.add('marked');
-                                td.style.setProperty('--mark-color', entry.color || '#38bdf8');
-                                if (entry.note) td.classList.add('has-note');
+                            if (entry && entry.note) {
+                                td.classList.add('marked', 'has-note');
+                                td.style.setProperty('--q-color', entry.color || '#38bdf8');
                                 td.title = entry.note;
                             }
                             td.addEventListener('click', () => {
-                                openNoteModal(key, `${month.label} · Dia ${day} (${weekdays[dIdx]})`, row.shift);
+                                openDayModal(key, `${month.label} · Dia ${day} (${daysHeader[idx]})`, row.shift);
                             });
                         }
                         tr.appendChild(td);
