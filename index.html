@@ -375,6 +375,21 @@
             border-radius: 999px;
         }
 
+        .quadrant-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            font-size: 0.65rem;
+            color: #cbd5e1;
+        }
+
+        .legend-pill {
+            padding: 2px 7px;
+            border-radius: 6px;
+            border: 1px solid rgba(255,255,255,0.16);
+            font-weight: 700;
+        }
+
         .quadrant-actions {
             display: flex;
             gap: 8px;
@@ -477,7 +492,7 @@
             width: 17%;
             font-size: 0.56rem;
             font-weight: 800;
-            color: #93c5fd;
+            color: #f8fafc;
             background: #0d131f;
             text-align: center;
             border-right: 1px solid #1e283a;
@@ -486,17 +501,24 @@
 
         .q-day {
             height: 26px;
-            border: 1px solid #1c2638;
+            border: 1px solid rgba(15, 23, 42, 0.75);
             text-align: center;
             vertical-align: middle;
             font-size: 0.67rem;
-            font-weight: 700;
-            color: #cbd5e1;
-            background: #121824; /* colores reseteados */
+            font-weight: 800;
+            color: #0b0f17;
+            background: #182030;
             cursor: pointer;
             position: relative;
             user-select: none;
         }
+
+        /* Colores de semanas en horizontal según el cuadrante de referencia */
+        .week-rt { background: #dc2626; color: #ffffff; }
+        .week-rm, .week-rg { background: #22c55e; color: #07130b; }
+        .week-reg { background: #facc15; color: #171303; }
+        .week-rf { background: #0ea5e9; color: #05131c; }
+        .week-f { background: #1e293b; color: #e2e8f0; }
 
         .q-day.empty {
             background: #090c12;
@@ -504,13 +526,14 @@
             pointer-events: none;
         }
 
+        /* Recuadro de color elegido por el usuario encima del color de semana */
         .q-day.marked::after {
             content: '';
             position: absolute;
             inset: 1px;
-            border: 2.5px solid var(--q-color, #38bdf8);
+            border: 3px solid var(--q-color, #ffffff);
             border-radius: 3px;
-            box-shadow: inset 0 0 0 1px rgba(0,0,0,0.7), 0 0 8px var(--q-color, #38bdf8);
+            box-shadow: inset 0 0 0 1px rgba(0,0,0,0.85), 0 0 8px var(--q-color, #ffffff);
             pointer-events: none;
         }
 
@@ -519,12 +542,13 @@
             position: absolute;
             top: -3px;
             right: 2px;
-            font-size: 0.8rem;
-            color: var(--q-color, #facc15);
+            font-size: 0.85rem;
+            color: #ffffff;
+            text-shadow: 0 0 4px #000;
             line-height: 1;
         }
 
-        /* MODAL DE RECORDATORIO / NOTA */
+        /* MODAL DE NOTA / RECORDATORI */
         .q-modal-backdrop {
             display: none;
             position: fixed;
@@ -768,6 +792,13 @@
                 <div class="quadrant-toolbar-left">
                     <button class="back-btn" id="backFromQuadrantBtn">← <span>Menú</span></button>
                     <span class="quadrant-badge">UNITAT 4 2027/28</span>
+                    <div class="quadrant-legend">
+                        <span class="legend-pill week-rt">RT</span>
+                        <span class="legend-pill week-rm">RM / RG</span>
+                        <span class="legend-pill week-reg">REG</span>
+                        <span class="legend-pill week-rf">RF41 / RF42</span>
+                        <span class="legend-pill week-f">F</span>
+                    </div>
                 </div>
                 <div class="quadrant-actions">
                     <button type="button" class="q-btn" id="rotateQuadrantBtn">↻ Rotar Horitzontal</button>
@@ -970,7 +1001,7 @@
         ];
 
         const STORAGE_KEY = 'brimo_quadrant_notes_v1';
-        const COLORS = ['#38bdf8', '#22c55e', '#facc15', '#f97316', '#ef4444', '#a855f7'];
+        const COLORS = ['#ffffff', '#38bdf8', '#22c55e', '#facc15', '#f97316', '#ef4444', '#a855f7'];
 
         const appContainer = document.getElementById('appContainer');
         const homeScreen = document.getElementById('home-screen');
@@ -1053,6 +1084,14 @@
 
         function writeNotes(data) {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        }
+
+        function getWeekColorClass(shift) {
+            if (shift === 'RT') return 'week-rt';
+            if (shift === 'RM' || shift === 'RG') return 'week-rm';
+            if (shift === 'REG') return 'week-reg';
+            if (shift === 'RF41' || shift === 'RF42') return 'week-rf';
+            return 'week-f';
         }
 
         let currentKey = null;
@@ -1160,18 +1199,20 @@
                     shiftTd.textContent = row.shift;
                     tr.appendChild(shiftTd);
 
+                    const weekClass = getWeekColorClass(row.shift);
+
                     row.days.forEach((day, idx) => {
                         const td = document.createElement('td');
                         if (!day) {
                             td.className = 'q-day empty';
                         } else {
-                            td.className = 'q-day';
+                            td.className = `q-day ${weekClass}`;
                             td.textContent = day;
                             const key = `${month.id}-${row.shift}-D${String(day).padStart(2, '0')}`;
                             const entry = notes[key];
                             if (entry && entry.note) {
                                 td.classList.add('marked', 'has-note');
-                                td.style.setProperty('--q-color', entry.color || '#38bdf8');
+                                td.style.setProperty('--q-color', entry.color || '#ffffff');
                                 td.title = entry.note;
                             }
                             td.addEventListener('click', () => {
