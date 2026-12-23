@@ -375,21 +375,6 @@
             border-radius: 999px;
         }
 
-        .quadrant-legend {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            font-size: 0.65rem;
-            color: #cbd5e1;
-        }
-
-        .legend-pill {
-            padding: 2px 7px;
-            border-radius: 6px;
-            border: 1px solid rgba(255,255,255,0.16);
-            font-weight: 700;
-        }
-
         .quadrant-actions {
             display: flex;
             gap: 8px;
@@ -406,11 +391,6 @@
             font-weight: 700;
             text-transform: uppercase;
             cursor: pointer;
-        }
-
-        .q-btn.danger {
-            border-color: rgba(239, 68, 68, 0.65);
-            color: #fca5a5;
         }
 
         .quadrant-viewport {
@@ -791,16 +771,9 @@
                 <div class="quadrant-toolbar-left">
                     <button class="back-btn" id="backFromQuadrantBtn">← <span>Menú</span></button>
                     <span class="quadrant-badge">UNITAT 4 2027/28</span>
-                    <div class="quadrant-legend">
-                        <span class="legend-pill day-color-red">Dies exactes</span>
-                        <span class="legend-pill day-color-green">Dies exactes</span>
-                        <span class="legend-pill day-color-yellow">Dies exactes</span>
-                        <span class="legend-pill day-color-blue">Dies exactes</span>
-                    </div>
                 </div>
                 <div class="quadrant-actions">
                     <button type="button" class="q-btn" id="rotateQuadrantBtn">↻ Rotar Horitzontal</button>
-                    <button type="button" class="q-btn danger" id="clearQuadrantBtn">Esborrar notes</button>
                 </div>
             </div>
 
@@ -921,7 +894,7 @@
                 { shift: 'F', days: [1,2,3,4,5,6,7], colors: ['g','g','g','g','g','g','g'] },
                 { shift: 'REG', days: [8,9,10,11,12,13,14], colors: [null,null,'y','y',null,null,null] },
                 { shift: 'RT', days: [15,16,17,18,19,20,21], colors: ['r','r','r','r','r','r','r'] },
-                { shift: 'F', days: [22,23,24,25,26,27,28], colors: ['b','b','b','b','b','b','b'] },
+                { shift: 'F', days: [22,23,24,25,26,27,28], colors: [null,null,null,null,null,null,null] },
                 { shift: 'RF42', days: [29,30,31,null,null,null,null], colors: ['b','b','b',null,null,null,null] }
             ]},
             { id: '2028-04', label: 'ABRIL', hours: '162 HORES', rows: [
@@ -935,7 +908,7 @@
                 { shift: 'RT', days: [null,null,null,null,null,1,2], colors: [null,null,null,null,null,'r','r'] },
                 { shift: 'F', days: [3,4,5,6,7,8,9], colors: [null,null,null,null,null,null,null] },
                 { shift: 'RF41', days: [10,11,12,13,14,15,16], colors: ['b','b','b','b','b','b','b'] },
-                { shift: 'F', days: [17,18,19,20,21,22,23], colors: ['g','g','g','g','g','g','g'] },
+                { shift: 'F', days: [17,18,19,20,21,22,23], colors: [null,null,null,null,null,null,null] },
                 { shift: 'RM', days: [24,25,26,27,28,29,30], colors: ['g','g','g','g','g','g','g'] },
                 { shift: 'RG', days: [31,null,null,null,null,null,null], colors: ['g',null,null,null,null,null,null] }
             ]},
@@ -977,7 +950,7 @@
             ]},
             { id: '2028-11', label: 'NOVEMBRE', hours: '144 HORES', rows: [
                 { shift: 'F', days: [1,2,3,4,5,6,7], colors: [null,null,null,null,null,null,null] },
-                { shift: 'RM', days: [8,9,10,11,12,13,14], colors: ['g','g','g',null,null,null,null] },
+                { shift: 'RM', days: [8,9,10,11,12,13,14], colors: ['g','g','g','g','g','g','g'] },
                 { shift: 'REG', days: [15,16,17,18,19,20,21], colors: [null,null,'y','y',null,null,null] },
                 { shift: 'RT', days: [22,23,24,25,26,27,28], colors: ['r','r','r','r','r','r','r'] },
                 { shift: 'F', days: [29,30,null,null,null,null,null], colors: [null,null,null,null,null,null,null] }
@@ -1157,13 +1130,6 @@
             writeNotes(notes);
             closeDayModal();
             renderQuadrant();
-        });
-
-        document.getElementById('clearQuadrantBtn').addEventListener('click', () => {
-            if (confirm('Esborrar totes les notes i marques del quadrant?')) {
-                localStorage.removeItem(STORAGE_KEY);
-                renderQuadrant();
-            }
         });
 
         document.getElementById('rotateQuadrantBtn').addEventListener('click', () => {
