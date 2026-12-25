@@ -1371,5 +1371,90 @@
             });
         }
     </script>
+    <script>
+document.getElementById('appContainer').style.visibility='hidden';
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,onSnapshot,collection,updateDoc,deleteDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig={apiKey:"AIzaSyBoL44ouDOzt9UPUGz8r4DcOPGGdHaxalo",authDomain:"dragones-30f8b.firebaseapp.com",projectId:"dragones-30f8b",storageBucket:"dragones-30f8b.firebasestorage.app",messagingSenderId:"1061324966901",appId:"1:1061324966901:web:95f9f82b13e86a2e78aebc"};
+const ADMIN="maillorens@gmail.com";
+const TG_TOKEN="9153127249:AAG2yM___UWY41v4bJxylq_Bt_lmmgzSyX4";
+const TG_CHAT="32381561";
+
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const st=document.createElement('style');
+st.textContent=`#authBox{position:fixed;inset:0;background:#0a0a0f;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px}#authCard{width:100%;max-width:380px;background:#15151f;border:1px solid #c4a030;border-radius:24px;padding:24px;color:#eee;text-align:center}#authCard h2{color:#facc15;letter-spacing:3px;margin-bottom:6px}#authCard input{width:100%;padding:13px;margin:7px 0;border-radius:12px;border:1px solid #3a3a4a;background:#0d0d12;color:#fff;font-size:16px}.abtn{width:100%;padding:13px;margin-top:10px;border:0;border-radius:12px;background:#c4a030;color:#000;font-weight:800;font-size:16px}.abtn2{background:transparent;color:#c0b090;border:1px solid #3a3a4a}#authMsg{color:#fca5a5;min-height:22px;font-size:14px;margin-top:8px}#topBtns{position:fixed;top:10px;right:10px;z-index:9998;display:none;gap:8px}#topBtns button{background:#15151f;color:#facc15;border:1px solid #c4a030;border-radius:999px;padding:8px 13px;font-weight:700}#adminBox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:99998;display:none;overflow:auto;padding:16px;color:#eee}.userRow{background:#15151f;border:1px solid #3a3a4a;border-radius:16px;padding:14px;margin:10px 0}.userRow button{padding:9px 12px;border:0;border-radius:10px;font-weight:800;margin:8px 6px 0 0}.ok{background:#22c55e}.no{background:#ef4444;color:#fff}.del{background:#334155;color:#fff}`;
+document.head.appendChild(st);
+
+document.body.insertAdjacentHTML('beforeend',`
+<div id="authBox"><div id="authCard">
+<h2>BRIMO</h2><p id="authSub">Accés restringit</p>
+<input id="aNom" placeholder="Nom i cognoms" style="display:none">
+<input id="aMail" type="email" placeholder="Correu electrònic">
+<input id="aPass" type="password" placeholder="Contrasenya">
+<button class="abtn" id="aMain">Entrar</button>
+<button class="abtn abtn2" id="aToggle">No tinc compte, demanar accés</button>
+<div id="authMsg"></div>
+</div></div>
+<div id="topBtns"><button id="adminBtn" style="display:none">👑 Admin</button><button id="outBtn">Sortir</button></div>
+<div id="adminBox"><h2 style="color:#facc15">Usuaris BRIMO</h2><div id="userList"></div><button class="abtn" onclick="document.getElementById('adminBox').style.display='none'">Tancar</button></div>`);
+
+let mode='login',unsub=null,unsubAdmin=null;
+const $=id=>document.getElementById(id);
+$('aToggle').onclick=()=>{mode=mode==='login'?'reg':'login';$('aNom').style.display=mode==='reg'?'block':'none';$('aMain').textContent=mode==='reg'?'Demanar accés':'Entrar';$('aToggle').textContent=mode==='reg'?'Ja tinc compte':'No tinc compte, demanar accés';};
+$('outBtn').onclick=()=>signOut(auth);
+$('adminBtn').onclick=()=>$('adminBox').style.display='block';
+
+async function avisar(nom,mail){
+ try{await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:TG_CHAT,text:`🔔 Nova sol·licitud BRIMO\n👤 ${nom||'Sense nom'}\n📧 ${mail}\n\nEntra a BRIMO > Admin per acceptar-lo o rebutjar-lo.`})});}catch(e){}
+}
+
+$('aMain').onclick=async()=>{
+ $('authMsg').textContent='Un moment...';
+ try{
+  if(mode==='reg'){
+   const nom=$('aNom').value.trim(); if(!nom)throw new Error('Posa el teu nom');
+   const c=await createUserWithEmailAndPassword(auth,$('aMail').value.trim(),$('aPass').value);
+   await setDoc(doc(db,'usuarios',c.user.uid),{nombre:nom,email:c.user.email,estado:'pendiente',rol:'usuario',fecha:serverTimestamp()});
+   await avisar(nom,c.user.email);
+  }else await signInWithEmailAndPassword(auth,$('aMail').value.trim(),$('aPass').value);
+ }catch(e){$('authMsg').textContent=e.message.replace('Firebase:','');}
+};
+
+function bloquejar(txt){$('appContainer').style.visibility='hidden';$('authBox').style.display='flex';$('topBtns').style.display='none';if(txt)$('authMsg').innerHTML=txt+'<br><button class="abtn abtn2" onclick="location.reload()">Tornar a provar</button>';}
+function deixarEntrar(esAdmin){$('authBox').style.display='none';$('appContainer').style.visibility='visible';$('topBtns').style.display='flex';$('adminBtn').style.display=esAdmin?'block':'none';}
+
+onAuthStateChanged(auth,async user=>{
+ if(unsub)unsub(); if(unsubAdmin)unsubAdmin();
+ if(!user){bloquejar('');$('authMsg').textContent='';return;}
+ if(user.email===ADMIN){deixarEntrar(true);escoltarAdmin();return;}
+ const ref=doc(db,'usuarios',user.uid),snap=await getDoc(ref);
+ if(!snap.exists()){
+   await setDoc(ref,{nombre:'',email:user.email,estado:'pendiente',rol:'usuario',fecha:serverTimestamp()});
+   await avisar('',user.email);
+ }
+ unsub=onSnapshot(ref,s=>{
+   const d=s.data(); if(!d)return bloquejar('⏳ Pendent d\'autorització');
+   if(d.estado==='aprobado')deixarEntrar(false);
+   else if(d.estado==='bloqueado')bloquejar('⛔ Accés denegat per l\'administrador');
+   else bloquejar('⏳ Sol·licitud enviada.<br>Espera que l\'administrador t\'autoritzi.');
+ });
+});
+
+function escoltarAdmin(){
+ unsubAdmin=onSnapshot(collection(db,'usuarios'),qs=>{
+  $('userList').innerHTML=qs.empty?'<p>Encara no hi ha sol·licituds</p>':'';
+  qs.forEach(s=>{const d=s.data(),div=document.createElement('div');div.className='userRow';
+   div.innerHTML=`<b>${d.nombre||'Sense nom'}</b><br>${d.email||''}<br>Estat: <b>${d.estado}</b><br>`;
+   const b1=document.createElement('button');b1.className='ok';b1.textContent='✅ Acceptar';b1.onclick=()=>updateDoc(doc(db,'usuarios',s.id),{estado:'aprobado'});
+   const b2=document.createElement('button');b2.className='no';b2.textContent='⛔ Bloquejar';b2.onclick=()=>updateDoc(doc(db,'usuarios',s.id),{estado:'bloqueado'});
+   const b3=document.createElement('button');b3.className='del';b3.textContent='🗑 Esborrar';b3.onclick=()=>{if(confirm('Esborrar aquest usuari de la llista?'))deleteDoc(doc(db,'usuarios',s.id));};
+   div.append(b1,b2,b3);$('userList').appendChild(div);});
+ });
+}
+</script>
 </body>
 </html>
