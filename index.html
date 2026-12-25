@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="ca">
 <head>
@@ -393,13 +394,6 @@
             text-transform: uppercase;
             cursor: pointer;
             transition: background 0.2s, border-color 0.2s, color 0.2s;
-        }
-
-        .q-btn.save-btn.dirty {
-            background: #15803d;
-            border-color: #22c55e;
-            color: #ffffff;
-            box-shadow: 0 0 12px rgba(34, 197, 94, 0.45);
         }
 
         .q-btn.export-btn {
@@ -800,7 +794,6 @@
                     <span class="quadrant-badge">UNITAT 4 2027/28</span>
                 </div>
                 <div class="quadrant-actions">
-                    <button type="button" class="q-btn save-btn" id="saveQuadrantBtn">💾 Guardar canvis</button>
                     <button type="button" class="q-btn export-btn" id="exportQuadrantBtn">☁ Exportar</button>
                     <button type="button" class="q-btn import-btn" id="importQuadrantBtn">📥 Importar</button>
                     <button type="button" class="q-btn" id="rotateQuadrantBtn">↻ Rotar Horitzontal</button>
@@ -1012,26 +1005,11 @@
         const menuScreen = document.getElementById('menu-screen');
         const conferenciesScreen = document.getElementById('conferencies-screen');
         const quadrantScreen = document.getElementById('quadrant-screen');
-        const saveQuadrantBtn = document.getElementById('saveQuadrantBtn');
         const quadrantStatus = document.getElementById('quadrantStatus');
-
-        let draftNotes = null;
-        let hasUnsavedChanges = false;
 
         function setStatus(msg) {
             if (!quadrantStatus) return;
             quadrantStatus.textContent = msg;
-        }
-
-        function setDirty(dirty) {
-            hasUnsavedChanges = dirty;
-            if (saveQuadrantBtn) {
-                saveQuadrantBtn.classList.toggle('dirty', dirty);
-                saveQuadrantBtn.textContent = dirty ? '💾 Guardar canvis *' : '💾 Guardar canvis';
-            }
-            if (dirty) {
-                setStatus('Canvis pendents de guardar');
-            }
         }
 
         function setScreen(target) {
@@ -1061,14 +1039,9 @@
         homeScreen.addEventListener('click', () => setScreen(menuScreen));
         document.getElementById('backBtn').addEventListener('click', () => setScreen(homeScreen));
         document.getElementById('backToMenuBtn').addEventListener('click', () => setScreen(menuScreen));
-        document.getElementById('backFromQuadrantBtn').addEventListener('click', () => {
-            if (hasUnsavedChanges && !confirm('Tens canvis sense guardar. Vols sortir igualment?')) return;
-            setScreen(menuScreen);
-        });
+        document.getElementById('backFromQuadrantBtn').addEventListener('click', () => setScreen(menuScreen));
         document.getElementById('openConferenciesBtn').addEventListener('click', () => setScreen(conferenciesScreen));
         document.getElementById('openQuadrantBtn').addEventListener('click', () => {
-            draftNotes = readNotes();
-            setDirty(false);
             setStatus('');
             renderQuadrant();
             setScreen(quadrantScreen);
@@ -1117,11 +1090,6 @@
             localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
         }
 
-        function getActiveNotes() {
-            if (!draftNotes) draftNotes = readNotes();
-            return draftNotes;
-        }
-
         function getDayColorClass(code) {
             if (code === 'r') return 'day-color-red';
             if (code === 'g') return 'day-color-green';
@@ -1156,12 +1124,12 @@
 
         function openDayModal(key, title, shift) {
             currentKey = key;
-            const notes = getActiveNotes();
+            const notes = readNotes();
             const item = notes[key] || {};
             currentColor = item.color || COLORS[0];
             qNoteInput.value = item.note || '';
             qModalTitle.textContent = title;
-            qModalMeta.textContent = `Torn ${shift} · Recorda pulsar «Guardar canvis» a dalt`;
+            qModalMeta.textContent = `Torn ${shift} · Es guarda automàticament en local`;
             renderColorSwatches();
             qModalBackdrop.classList.add('open');
         }
@@ -1175,7 +1143,7 @@
 
         document.getElementById('qSaveBtn').addEventListener('click', () => {
             if (!currentKey) return;
-            const notes = getActiveNotes();
+            const notes = readNotes();
             const text = qNoteInput.value.trim();
             if (!text) {
                 delete notes[currentKey];
@@ -1186,34 +1154,27 @@
                     updatedAt: Date.now()
                 };
             }
-            setDirty(true);
+            writeNotes(notes);
+            const hora = new Date().toLocaleTimeString('ca-ES', { hour: '2-digit', minute: '2-digit' });
+            setStatus(`Guardat automàticament a les ${hora}`);
             closeDayModal();
             renderQuadrant();
         });
 
         document.getElementById('qDeleteBtn').addEventListener('click', () => {
             if (!currentKey) return;
-            const notes = getActiveNotes();
+            const notes = readNotes();
             delete notes[currentKey];
-            setDirty(true);
+            writeNotes(notes);
+            const hora = new Date().toLocaleTimeString('ca-ES', { hour: '2-digit', minute: '2-digit' });
+            setStatus(`Nota esborrada a les ${hora}`);
             closeDayModal();
             renderQuadrant();
         });
 
-        // Botón superior: Guardar canvis en el móvil
-        saveQuadrantBtn.addEventListener('click', () => {
-            const notes = getActiveNotes();
-            writeNotes(notes);
-            setDirty(false);
-            const hora = new Date().toLocaleTimeString('ca-ES', { hour: '2-digit', minute: '2-digit' });
-            setStatus(`Guardat al mòbil a les ${hora}`);
-        });
-
         // Exportar / Compartir JSON (para Drive, iCloud Drive / Arxius, etc.)
         document.getElementById('exportQuadrantBtn').addEventListener('click', async () => {
-            const notes = getActiveNotes();
-            writeNotes(notes);
-            setDirty(false);
+            const notes = readNotes();
 
             const payload = JSON.stringify({
                 app: 'BRIMO',
@@ -1275,7 +1236,7 @@
                         throw new Error('Format no vàlid');
                     }
 
-                    const current = getActiveNotes();
+                    const current = readNotes();
                     let importedCount = 0;
 
                     Object.keys(incoming).forEach(key => {
@@ -1296,8 +1257,6 @@
                     });
 
                     writeNotes(current);
-                    draftNotes = current;
-                    setDirty(false);
                     renderQuadrant();
                     setStatus(`Importades ${importedCount} notes correctament`);
                 } catch (err) {
@@ -1313,7 +1272,7 @@
 
         function renderQuadrant() {
             const grid = document.getElementById('qMonthsGrid');
-            const notes = getActiveNotes();
+            const notes = readNotes();
             grid.innerHTML = '';
             const daysHeader = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
 
@@ -1458,3 +1417,4 @@ function escoltarAdmin(){
 </script>
 </body>
 </html>
+```
