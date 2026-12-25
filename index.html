@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="ca">
 <head>
@@ -75,6 +74,27 @@
                 width: 150px;
                 height: 150px;
                 margin-bottom: 15px;
+            }
+
+            .icon-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+            }
+
+            .icon-item {
+                min-height: 100px;
+                padding: 10px 5px;
+            }
+
+            .icon-emoji {
+                font-size: 3rem;
+                margin-bottom: 4px;
+            }
+
+            .icon-label {
+                font-size: 0.7rem;
+                letter-spacing: 1px;
+                padding: 3px 10px;
             }
 
             .clave-pda-bg {
@@ -780,6 +800,7 @@
                     <span class="quadrant-badge">UNITAT 4 2027/28</span>
                 </div>
                 <div class="quadrant-actions">
+                    <button type="button" class="q-btn save-btn" id="saveQuadrantBtn">💾 Guardar canvis</button>
                     <button type="button" class="q-btn export-btn" id="exportQuadrantBtn">☁ Exportar</button>
                     <button type="button" class="q-btn import-btn" id="importQuadrantBtn">📥 Importar</button>
                     <button type="button" class="q-btn" id="rotateQuadrantBtn">↻ Rotar Horitzontal</button>
@@ -991,11 +1012,26 @@
         const menuScreen = document.getElementById('menu-screen');
         const conferenciesScreen = document.getElementById('conferencies-screen');
         const quadrantScreen = document.getElementById('quadrant-screen');
+        const saveQuadrantBtn = document.getElementById('saveQuadrantBtn');
         const quadrantStatus = document.getElementById('quadrantStatus');
+
+        let draftNotes = null;
+        let hasUnsavedChanges = false;
 
         function setStatus(msg) {
             if (!quadrantStatus) return;
             quadrantStatus.textContent = msg;
+        }
+
+        function setDirty(dirty) {
+            hasUnsavedChanges = dirty;
+            if (saveQuadrantBtn) {
+                saveQuadrantBtn.classList.toggle('dirty', dirty);
+                saveQuadrantBtn.textContent = dirty ? '💾 Guardar canvis *' : '💾 Guardar canvis';
+            }
+            if (dirty) {
+                setStatus('Canvis pendents de guardar');
+            }
         }
 
         function setScreen(target) {
@@ -1011,14 +1047,8 @@
             }
 
             appContainer.classList.toggle('quadrant-wide', target === quadrantScreen);
-            if (target === quadrantScreen) {
-                if (screen.orientation && screen.orientation.lock) {
-                    screen.orientation.lock('landscape').catch(() => {});
-                }
-            } else {
-                if (screen.orientation && screen.orientation.lock) {
-                    screen.orientation.lock('portrait').catch(() => {});
-                }
+            if (target === quadrantScreen && screen.orientation && screen.orientation.lock) {
+                screen.orientation.lock('landscape').catch(() => {});
             }
         }
 
@@ -1031,9 +1061,14 @@
         homeScreen.addEventListener('click', () => setScreen(menuScreen));
         document.getElementById('backBtn').addEventListener('click', () => setScreen(homeScreen));
         document.getElementById('backToMenuBtn').addEventListener('click', () => setScreen(menuScreen));
-        document.getElementById('backFromQuadrantBtn').addEventListener('click', () => setScreen(menuScreen));
+        document.getElementById('backFromQuadrantBtn').addEventListener('click', () => {
+            if (hasUnsavedChanges && !confirm('Tens canvis sense guardar. Vols sortir igualment?')) return;
+            setScreen(menuScreen);
+        });
         document.getElementById('openConferenciesBtn').addEventListener('click', () => setScreen(conferenciesScreen));
         document.getElementById('openQuadrantBtn').addEventListener('click', () => {
+            draftNotes = readNotes();
+            setDirty(false);
             setStatus('');
             renderQuadrant();
             setScreen(quadrantScreen);
@@ -1082,6 +1117,11 @@
             localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
         }
 
+        function getActiveNotes() {
+            if (!draftNotes) draftNotes = readNotes();
+            return draftNotes;
+        }
+
         function getDayColorClass(code) {
             if (code === 'r') return 'day-color-red';
             if (code === 'g') return 'day-color-green';
@@ -1116,12 +1156,12 @@
 
         function openDayModal(key, title, shift) {
             currentKey = key;
-            const notes = readNotes();
+            const notes = getActiveNotes();
             const item = notes[key] || {};
             currentColor = item.color || COLORS[0];
             qNoteInput.value = item.note || '';
             qModalTitle.textContent = title;
-            qModalMeta.textContent = `Torn ${shift} · Es guarda automàticament en local`;
+            qModalMeta.textContent = `Torn ${shift} · Recorda pulsar «Guardar canvis» a dalt`;
             renderColorSwatches();
             qModalBackdrop.classList.add('open');
         }
@@ -1146,10 +1186,7 @@
                     updatedAt: Date.now()
                 };
             }
-            writeNotes(notes);
-            setDirty(false);
-            const hora = new Date().toLocaleTimeString('ca-ES', { hour: '2-digit', minute: '2-digit' });
-            setStatus(`Guardat al mòbil a les ${hora}`);
+            setDirty(true);
             closeDayModal();
             renderQuadrant();
         });
@@ -1158,17 +1195,25 @@
             if (!currentKey) return;
             const notes = getActiveNotes();
             delete notes[currentKey];
-            writeNotes(notes);
-            setDirty(false);
-            const hora = new Date().toLocaleTimeString('ca-ES', { hour: '2-digit', minute: '2-digit' });
-            setStatus(`Nota esborrada a les ${hora}`);
+            setDirty(true);
             closeDayModal();
             renderQuadrant();
         });
 
+        // Botón superior: Guardar canvis en el móvil
+        saveQuadrantBtn.addEventListener('click', () => {
+            const notes = getActiveNotes();
+            writeNotes(notes);
+            setDirty(false);
+            const hora = new Date().toLocaleTimeString('ca-ES', { hour: '2-digit', minute: '2-digit' });
+            setStatus(`Guardat al mòbil a les ${hora}`);
+        });
+
         // Exportar / Compartir JSON (para Drive, iCloud Drive / Arxius, etc.)
         document.getElementById('exportQuadrantBtn').addEventListener('click', async () => {
-            const notes = readNotes();
+            const notes = getActiveNotes();
+            writeNotes(notes);
+            setDirty(false);
 
             const payload = JSON.stringify({
                 app: 'BRIMO',
@@ -1230,7 +1275,7 @@
                         throw new Error('Format no vàlid');
                     }
 
-                    const current = readNotes();
+                    const current = getActiveNotes();
                     let importedCount = 0;
 
                     Object.keys(incoming).forEach(key => {
@@ -1251,6 +1296,8 @@
                     });
 
                     writeNotes(current);
+                    draftNotes = current;
+                    setDirty(false);
                     renderQuadrant();
                     setStatus(`Importades ${importedCount} notes correctament`);
                 } catch (err) {
@@ -1266,7 +1313,7 @@
 
         function renderQuadrant() {
             const grid = document.getElementById('qMonthsGrid');
-            const notes = readNotes();
+            const notes = getActiveNotes();
             grid.innerHTML = '';
             const daysHeader = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
 
@@ -1411,4 +1458,4 @@ function escoltarAdmin(){
 </script>
 </body>
 </html>
-```
+No modifique nada de esta aplicación. Déjalo totalmente igual visualmente solo quiero que en En el calendario cuando introduzco algo no se guarda si no le doy después a guardar cambios. Me gustaría que una vez le doy a guardar en la ventana de añadir la nota ya se quede guardado en la aplicación sin tener que darle en la pantalla del calendario al botón de guardar cambios.
