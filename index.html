@@ -77,6 +77,27 @@
                 margin-bottom: 15px;
             }
 
+            .icon-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+            }
+
+            .icon-item {
+                min-height: 100px;
+                padding: 10px 5px;
+            }
+
+            .icon-emoji {
+                font-size: 3rem;
+                margin-bottom: 4px;
+            }
+
+            .icon-label {
+                font-size: 0.7rem;
+                letter-spacing: 1px;
+                padding: 3px 10px;
+            }
+
             .clave-pda-bg {
                 position: relative;
                 bottom: auto;
@@ -159,16 +180,15 @@
 
         .icon-grid {
             display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-            gap: 14px;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
             margin-top: 5px;
-            width: 100%;
         }
 
         .icon-item {
             background: linear-gradient(145deg, #1a1a22, #0d0d12);
             border-radius: 24px;
-            padding: 18px 6px;
+            padding: 18px 8px;
             text-align: center;
             text-decoration: none;
             color: #ccc;
@@ -180,7 +200,6 @@
             align-items: center;
             justify-content: center;
             min-height: 120px;
-            min-width: 0;
             cursor: pointer;
         }
 
@@ -196,7 +215,7 @@
         }
 
         .icon-emoji {
-            font-size: 3.4rem;
+            font-size: 3.6rem;
             margin-bottom: 6px;
             filter: drop-shadow(0 4px 8px rgba(0,0,0,0.6));
         }
@@ -207,20 +226,16 @@
         }
 
         .icon-label {
-            font-size: 0.72rem;
+            font-size: 0.78rem;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.8px;
+            letter-spacing: 1.5px;
             background: rgba(255,255,255,0.04);
-            padding: 4px 10px;
+            padding: 4px 14px;
             border-radius: 30px;
             border: 1px solid #3a3a4a;
             color: #c0b090;
             text-shadow: 0 0 10px rgba(200,180,100,0.1);
-            max-width: 100%;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
         }
 
         /* CONFERÈNCIES */
@@ -786,6 +801,7 @@
                     <span class="quadrant-badge">UNITAT 4 2027/28</span>
                 </div>
                 <div class="quadrant-actions">
+                    <button type="button" class="q-btn save-btn" id="saveQuadrantBtn">💾 Guardar canvis</button>
                     <button type="button" class="q-btn export-btn" id="exportQuadrantBtn">☁ Exportar</button>
                     <button type="button" class="q-btn import-btn" id="importQuadrantBtn">📥 Importar</button>
                     <button type="button" class="q-btn" id="rotateQuadrantBtn">↻ Rotar Horitzontal</button>
@@ -997,11 +1013,26 @@
         const menuScreen = document.getElementById('menu-screen');
         const conferenciesScreen = document.getElementById('conferencies-screen');
         const quadrantScreen = document.getElementById('quadrant-screen');
+        const saveQuadrantBtn = document.getElementById('saveQuadrantBtn');
         const quadrantStatus = document.getElementById('quadrantStatus');
+
+        let draftNotes = null;
+        let hasUnsavedChanges = false;
 
         function setStatus(msg) {
             if (!quadrantStatus) return;
             quadrantStatus.textContent = msg;
+        }
+
+        function setDirty(dirty) {
+            hasUnsavedChanges = dirty;
+            if (saveQuadrantBtn) {
+                saveQuadrantBtn.classList.toggle('dirty', dirty);
+                saveQuadrantBtn.textContent = dirty ? '💾 Guardar canvis *' : '💾 Guardar canvis';
+            }
+            if (dirty) {
+                setStatus('Canvis pendents de guardar');
+            }
         }
 
         function setScreen(target) {
@@ -1017,14 +1048,8 @@
             }
 
             appContainer.classList.toggle('quadrant-wide', target === quadrantScreen);
-            if (target === quadrantScreen) {
-                if (screen.orientation && screen.orientation.lock) {
-                    screen.orientation.lock('landscape').catch(() => {});
-                }
-            } else {
-                if (screen.orientation && screen.orientation.lock) {
-                    screen.orientation.lock('portrait').catch(() => {});
-                }
+            if (target === quadrantScreen && screen.orientation && screen.orientation.lock) {
+                screen.orientation.lock('landscape').catch(() => {});
             }
         }
 
@@ -1037,9 +1062,14 @@
         homeScreen.addEventListener('click', () => setScreen(menuScreen));
         document.getElementById('backBtn').addEventListener('click', () => setScreen(homeScreen));
         document.getElementById('backToMenuBtn').addEventListener('click', () => setScreen(menuScreen));
-        document.getElementById('backFromQuadrantBtn').addEventListener('click', () => setScreen(menuScreen));
+        document.getElementById('backFromQuadrantBtn').addEventListener('click', () => {
+            if (hasUnsavedChanges && !confirm('Tens canvis sense guardar. Vols sortir igualment?')) return;
+            setScreen(menuScreen);
+        });
         document.getElementById('openConferenciesBtn').addEventListener('click', () => setScreen(conferenciesScreen));
         document.getElementById('openQuadrantBtn').addEventListener('click', () => {
+            draftNotes = readNotes();
+            setDirty(false);
             setStatus('');
             renderQuadrant();
             setScreen(quadrantScreen);
@@ -1088,6 +1118,11 @@
             localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
         }
 
+        function getActiveNotes() {
+            if (!draftNotes) draftNotes = readNotes();
+            return draftNotes;
+        }
+
         function getDayColorClass(code) {
             if (code === 'r') return 'day-color-red';
             if (code === 'g') return 'day-color-green';
@@ -1122,7 +1157,7 @@
 
         function openDayModal(key, title, shift) {
             currentKey = key;
-            const notes = readNotes();
+            const notes = getActiveNotes();
             const item = notes[key] || {};
             currentColor = item.color || COLORS[0];
             qNoteInput.value = item.note || '';
@@ -1141,7 +1176,7 @@
 
         document.getElementById('qSaveBtn').addEventListener('click', () => {
             if (!currentKey) return;
-            const notes = readNotes();
+            const notes = getActiveNotes();
             const text = qNoteInput.value.trim();
             if (!text) {
                 delete notes[currentKey];
@@ -1153,26 +1188,39 @@
                 };
             }
             writeNotes(notes);
+            setDirty(false);
             const hora = new Date().toLocaleTimeString('ca-ES', { hour: '2-digit', minute: '2-digit' });
-            setStatus(`Guardat al mòbil a les ${hora}`);
+            setStatus(`Guardat automàticament a les ${hora}`);
             closeDayModal();
             renderQuadrant();
         });
 
         document.getElementById('qDeleteBtn').addEventListener('click', () => {
             if (!currentKey) return;
-            const notes = readNotes();
+            const notes = getActiveNotes();
             delete notes[currentKey];
             writeNotes(notes);
+            setDirty(false);
             const hora = new Date().toLocaleTimeString('ca-ES', { hour: '2-digit', minute: '2-digit' });
             setStatus(`Nota esborrada a les ${hora}`);
             closeDayModal();
             renderQuadrant();
         });
 
-        // Exportar / Compartir JSON
+        // Botón superior: Guardar canvis en el móvil
+        saveQuadrantBtn.addEventListener('click', () => {
+            const notes = getActiveNotes();
+            writeNotes(notes);
+            setDirty(false);
+            const hora = new Date().toLocaleTimeString('ca-ES', { hour: '2-digit', minute: '2-digit' });
+            setStatus(`Guardat al mòbil a les ${hora}`);
+        });
+
+        // Exportar / Compartir JSON (para Drive, iCloud Drive / Arxius, etc.)
         document.getElementById('exportQuadrantBtn').addEventListener('click', async () => {
-            const notes = readNotes();
+            const notes = getActiveNotes();
+            writeNotes(notes);
+            setDirty(false);
 
             const payload = JSON.stringify({
                 app: 'BRIMO',
@@ -1234,7 +1282,7 @@
                         throw new Error('Format no vàlid');
                     }
 
-                    const current = readNotes();
+                    const current = getActiveNotes();
                     let importedCount = 0;
 
                     Object.keys(incoming).forEach(key => {
@@ -1255,6 +1303,8 @@
                     });
 
                     writeNotes(current);
+                    draftNotes = current;
+                    setDirty(false);
                     renderQuadrant();
                     setStatus(`Importades ${importedCount} notes correctament`);
                 } catch (err) {
@@ -1270,7 +1320,7 @@
 
         function renderQuadrant() {
             const grid = document.getElementById('qMonthsGrid');
-            const notes = readNotes();
+            const notes = getActiveNotes();
             grid.innerHTML = '';
             const daysHeader = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
 
