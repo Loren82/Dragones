@@ -77,27 +77,6 @@
                 margin-bottom: 15px;
             }
 
-            .icon-grid {
-                grid-template-columns: repeat(3, 1fr);
-                gap: 10px;
-            }
-
-            .icon-item {
-                min-height: 100px;
-                padding: 10px 5px;
-            }
-
-            .icon-emoji {
-                font-size: 3rem;
-                margin-bottom: 4px;
-            }
-
-            .icon-label {
-                font-size: 0.7rem;
-                letter-spacing: 1px;
-                padding: 3px 10px;
-            }
-
             .clave-pda-bg {
                 position: relative;
                 bottom: auto;
@@ -1032,8 +1011,14 @@
             }
 
             appContainer.classList.toggle('quadrant-wide', target === quadrantScreen);
-            if (target === quadrantScreen && screen.orientation && screen.orientation.lock) {
-                screen.orientation.lock('landscape').catch(() => {});
+            if (target === quadrantScreen) {
+                if (screen.orientation && screen.orientation.lock) {
+                    screen.orientation.lock('landscape').catch(() => {});
+                }
+            } else {
+                if (screen.orientation && screen.orientation.lock) {
+                    screen.orientation.lock('portrait').catch(() => {});
+                }
             }
         }
 
