@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="ca">
 <head>
@@ -1162,7 +1161,7 @@
             currentColor = item.color || COLORS[0];
             qNoteInput.value = item.note || '';
             qModalTitle.textContent = title;
-            qModalMeta.textContent = `Torn ${shift} · Es guarda automàticament en local`;
+            qModalMeta.textContent = `Torn ${shift} · Recorda pulsar «Guardar canvis» a dalt`;
             renderColorSwatches();
             qModalBackdrop.classList.add('open');
         }
@@ -1187,10 +1186,7 @@
                     updatedAt: Date.now()
                 };
             }
-            writeNotes(notes);
-            setDirty(false);
-            const hora = new Date().toLocaleTimeString('ca-ES', { hour: '2-digit', minute: '2-digit' });
-            setStatus(`Guardat automàticament a les ${hora}`);
+            setDirty(true);
             closeDayModal();
             renderQuadrant();
         });
@@ -1199,10 +1195,7 @@
             if (!currentKey) return;
             const notes = getActiveNotes();
             delete notes[currentKey];
-            writeNotes(notes);
-            setDirty(false);
-            const hora = new Date().toLocaleTimeString('ca-ES', { hour: '2-digit', minute: '2-digit' });
-            setStatus(`Nota esborrada a les ${hora}`);
+            setDirty(true);
             closeDayModal();
             renderQuadrant();
         });
@@ -1465,4 +1458,3 @@ function escoltarAdmin(){
 </script>
 </body>
 </html>
-```
