@@ -1161,7 +1161,7 @@
             currentColor = item.color || COLORS[0];
             qNoteInput.value = item.note || '';
             qModalTitle.textContent = title;
-            qModalMeta.textContent = `Torn ${shift} · Recorda pulsar «Guardar canvis» a dalt`;
+            qModalMeta.textContent = `Torn ${shift}`;
             renderColorSwatches();
             qModalBackdrop.classList.add('open');
         }
@@ -1186,7 +1186,9 @@
                     updatedAt: Date.now()
                 };
             }
-            setDirty(true);
+            writeNotes(notes);
+            setDirty(false);
+            setStatus('Nota guardada al mòbil');
             closeDayModal();
             renderQuadrant();
         });
@@ -1195,7 +1197,9 @@
             if (!currentKey) return;
             const notes = getActiveNotes();
             delete notes[currentKey];
-            setDirty(true);
+            writeNotes(notes);
+            setDirty(false);
+            setStatus('Nota esborrada');
             closeDayModal();
             renderQuadrant();
         });
