@@ -803,7 +803,6 @@
                     </select>
                 </div>
                 <div class="quadrant-actions">
-                    <button type="button" class="q-btn save-btn" id="saveQuadrantBtn">💾 Guardar canvis</button>
                     <button type="button" class="q-btn export-btn" id="exportQuadrantBtn">☁ Exportar</button>
                     <button type="button" class="q-btn import-btn" id="importQuadrantBtn">📥 Importar</button>
                     <button type="button" class="q-btn" id="rotateQuadrantBtn">↻ Rotar Horitzontal</button>
@@ -1295,15 +1294,6 @@
             setStatus('Nota esborrada');
             closeDayModal();
             renderQuadrant();
-        });
-
-        // Botón superior: Guardar canvis en el móvil
-        saveQuadrantBtn.addEventListener('click', () => {
-            const notes = getActiveNotes();
-            writeNotes(notes);
-            setDirty(false);
-            const hora = new Date().toLocaleTimeString('ca-ES', { hour: '2-digit', minute: '2-digit' });
-            setStatus(`Guardat al mòbil a les ${hora}`);
         });
 
         // Exportar / Compartir JSON (para Drive, iCloud Drive / Arxius, etc.)
