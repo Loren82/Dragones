@@ -797,7 +797,10 @@
             <div class="quadrant-toolbar">
                 <div class="quadrant-toolbar-left">
                     <button class="back-btn" id="backFromQuadrantBtn">← <span>Menú</span></button>
-                    <span class="quadrant-badge">UNITAT 4 2027/28</span>
+                    <select class="quadrant-badge" id="quadrantYear" aria-label="Calendari">
+                        <option value="2026" selected>UNITAT 4 2026 · ROMANENT 42 H</option>
+                        <option value="2027">UNITAT 4 2027/28</option>
+                    </select>
                 </div>
                 <div class="quadrant-actions">
                     <button type="button" class="q-btn save-btn" id="saveQuadrantBtn">💾 Guardar canvis</button>
@@ -1001,6 +1004,96 @@
                 { shift: 'RF41', days: [17,18,19,20,21,22,23], colors: ['b','b','b','b','b','b','b'] },
                 { shift: 'F', days: [24,25,26,27,28,29,30], colors: [null,null,null,null,null,null,null] },
                 { shift: 'RM', days: [31,null,null,null,null,null,null], colors: ['g',null,null,null,null,null,null] }
+            ]}
+        ];
+
+        const QUADRANT_MONTHS_2026 = [
+            { id: '2026-02', label: 'FEBRER', hours: '144 HORES', rows: [
+                { shift: 'F', days: [null,null,null,null,null,null,1], colors: [null,null,null,null,null,null,null] },
+                { shift: 'RF', days: [2,3,4,5,6,7,8], colors: ['b','b','b','b','b','b','b'] },
+                { shift: 'F', days: [9,10,11,12,13,14,15], colors: [null,null,null,null,null,null,null] },
+                { shift: 'RM', days: [16,17,18,19,20,21,22], colors: ['g','g','g','g','g','g','g'] },
+                { shift: 'RG', days: [23,24,25,26,27,28,null], colors: [null,null,'y','y',null,null,null] }
+            ]},
+            { id: '2026-03', label: 'MARÇ', hours: '144 HORES', rows: [
+                { shift: 'F', days: [null,null,null,null,null,null,1], colors: [null,null,null,null,null,null,null] },
+                { shift: 'RT', days: [2,3,4,5,6,7,8], colors: ['r','r','r','r','r','r','r'] },
+                { shift: 'F', days: [9,10,11,12,13,14,15], colors: [null,null,null,null,null,null,null] },
+                { shift: 'RF', days: [16,17,18,19,20,21,22], colors: ['b','b','b','b','b','b','b'] },
+                { shift: 'F', days: [23,24,25,26,27,28,29], colors: [null,null,null,null,null,null,null] },
+                { shift: 'RM', days: [30,31,null,null,null,null,null], colors: ['g','g',null,null,null,null,null] }
+            ]},
+            { id: '2026-04', label: 'ABRIL', hours: '171 HORES', rows: [
+                { shift: 'RM', days: [null,null,1,2,3,4,5], colors: [null,null,'g','g','g','g','g'] },
+                { shift: 'RG', days: [6,7,8,9,10,11,12], colors: [null,null,'y','y','y',null,null] },
+                { shift: 'RT', days: [13,14,15,16,17,18,19], colors: ['r','r','r','r','r','r','r'] },
+                { shift: 'F', days: [20,21,22,23,24,25,26], colors: [null,null,null,null,null,null,null] },
+                { shift: 'RF', days: [27,28,29,30,null,null,null], colors: ['b','b','b','b',null,null,null] }
+            ]},
+            { id: '2026-05', label: 'MAIG', hours: '180 HORES', rows: [
+                { shift: 'RF', days: [null,null,null,null,1,2,3], colors: [null,null,null,null,'b','b','b'] },
+                { shift: 'F', days: [4,5,6,7,8,9,10], colors: [null,null,null,null,null,null,null] },
+                { shift: 'RM', days: [11,12,13,14,15,16,17], colors: ['g','g','g','g','g','g','g'] },
+                { shift: 'RG', days: [18,19,20,21,22,23,24], colors: [null,null,'y','y','y',null,null] },
+                { shift: 'RT', days: [25,26,27,28,29,30,31], colors: ['r','r','r','r','r','r','r'] }
+            ]},
+            { id: '2026-06', label: 'JUNY', hours: '126 HORES', rows: [
+                { shift: 'F', days: [1,2,3,4,5,6,7], colors: [null,null,null,null,null,null,null] },
+                { shift: 'RF', days: [8,9,10,11,12,13,14], colors: ['b','b','b','b','b','b','b'] },
+                { shift: 'F', days: [15,16,17,18,19,20,21], colors: [null,null,null,null,null,null,null] },
+                { shift: 'RM', days: [22,23,24,25,26,27,28], colors: ['g','g','g','g','g','g','g'] },
+                { shift: 'RG', days: [29,30,null,null,null,null,null], colors: [null,null,null,null,null,null,null] }
+            ]},
+            { id: '2026-07', label: 'JULIOL', hours: '144 HORES', rows: [
+                { shift: 'RG', days: [null,null,1,2,3,4,5], colors: [null,null,'y','y',null,null,null] },
+                { shift: 'RT', days: [6,7,8,9,10,11,12], colors: ['r','r','r','r','r','r','r'] },
+                { shift: 'F', days: [13,14,15,16,17,18,19], colors: [null,null,null,null,null,null,null] },
+                { shift: 'RF', days: [20,21,22,23,24,25,26], colors: ['b','b','b','b','b','b','b'] },
+                { shift: 'F', days: [27,28,29,30,31,null,null], colors: [null,null,null,null,null,null,null] }
+            ]},
+            { id: '2026-08', label: 'AGOST', hours: '135 HORES', rows: [
+                { shift: 'F', days: [null,null,null,null,null,1,2], colors: [null,null,null,null,null,null,null] },
+                { shift: 'RM', days: [3,4,5,6,7,8,9], colors: ['g','g','g','g','g','g','g'] },
+                { shift: 'F', days: [10,11,12,13,14,15,16], colors: [null,null,null,null,null,null,null] },
+                { shift: 'RT', days: [17,18,19,20,21,22,23], colors: ['r','r','r','r','r','r','r'] },
+                { shift: 'F', days: [24,25,26,27,28,29,30], colors: [null,null,null,null,null,null,null] },
+                { shift: 'RF', days: [31,null,null,null,null,null,null], colors: ['b',null,null,null,null,null,null] }
+            ]},
+            { id: '2026-09', label: 'SETEMBRE', hours: '171 HORES', rows: [
+                { shift: 'RF', days: [null,1,2,3,4,5,6], colors: [null,'b','b','b','b','b','b'] },
+                { shift: 'F', days: [7,8,9,10,11,12,13], colors: [null,null,null,null,null,null,null] },
+                { shift: 'RM', days: [14,15,16,17,18,19,20], colors: ['g','g','g','g','g','g','g'] },
+                { shift: 'RG', days: [21,22,23,24,25,26,27], colors: [null,null,'y','y','y',null,null] },
+                { shift: 'RT', days: [28,29,30,null,null,null,null], colors: ['r','r','r',null,null,null,null] }
+            ]},
+            { id: '2026-10', label: 'OCTUBRE', hours: '153 HORES', rows: [
+                { shift: 'RT', days: [null,null,null,1,2,3,4], colors: [null,null,null,'r','r','r','r'] },
+                { shift: 'F', days: [5,6,7,8,9,10,11], colors: [null,null,null,null,null,null,null] },
+                { shift: 'RF', days: [12,13,14,15,16,17,18], colors: ['b','b','b','b','b','b','b'] },
+                { shift: 'F', days: [19,20,21,22,23,24,25], colors: [null,null,null,null,null,null,null] },
+                { shift: 'RM', days: [26,27,28,29,30,31,null], colors: ['g','g','g','g','g','g',null] }
+            ]},
+            { id: '2026-11', label: 'NOVEMBRE', hours: '162 HORES', rows: [
+                { shift: 'RM', days: [null,null,null,null,null,null,1], colors: [null,null,null,null,null,null,'g'] },
+                { shift: 'RG', days: [2,3,4,5,6,7,8], colors: [null,null,'y','y','y',null,null] },
+                { shift: 'RT', days: [9,10,11,12,13,14,15], colors: ['r','r','r','r','r','r','r'] },
+                { shift: 'F', days: [16,17,18,19,20,21,22], colors: [null,null,null,null,null,null,null] },
+                { shift: 'RF', days: [23,24,25,26,27,28,29], colors: ['b','b','b','b','b','b','b'] },
+                { shift: 'F', days: [30,null,null,null,null,null,null], colors: [null,null,null,null,null,null,null] }
+            ]},
+            { id: '2026-12', label: 'DESEMBRE', hours: '144 HORES', rows: [
+                { shift: 'F', days: [null,1,2,3,4,5,6], colors: [null,null,null,null,null,null,null] },
+                { shift: 'RM', days: [7,8,9,10,11,12,13], colors: ['g','g','g','g','g','g','g'] },
+                { shift: 'RG', days: [14,15,16,17,18,19,20], colors: [null,null,'y','y',null,null,null] },
+                { shift: 'RT', days: [21,22,23,24,25,26,27], colors: ['r','r','r','r','r','r','r'] },
+                { shift: 'F', days: [28,29,30,31,null,null,null], colors: [null,null,null,null,null,null,null] }
+            ]},
+            { id: '2027-01', label: 'GENER-27', hours: '144 HORES', rows: [
+                { shift: 'F', days: [null,null,null,null,1,2,3], colors: [null,null,null,null,null,null,null] },
+                { shift: 'RF', days: [4,5,6,7,8,9,10], colors: ['b','b','b','b','b','b','b'] },
+                { shift: 'F', days: [11,12,13,14,15,16,17], colors: [null,null,null,null,null,null,null] },
+                { shift: 'RM', days: [18,19,20,21,22,23,24], colors: ['g','g','g','g','g','g','g'] },
+                { shift: 'RG', days: [25,26,27,28,29,30,31], colors: [null,null,'y','y',null,null,null] }
             ]}
         ];
 
@@ -1315,13 +1408,17 @@
             document.getElementById('quadrantViewport').classList.toggle('rotated');
         });
 
+        document.getElementById('quadrantYear').addEventListener('change', () => renderQuadrant());
+
         function renderQuadrant() {
             const grid = document.getElementById('qMonthsGrid');
             const notes = getActiveNotes();
             grid.innerHTML = '';
             const daysHeader = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
 
-            QUADRANT_MONTHS.forEach(month => {
+            const months = document.getElementById('quadrantYear').value === '2027' ? QUADRANT_MONTHS : QUADRANT_MONTHS_2026;
+
+            months.forEach(month => {
                 const card = document.createElement('div');
                 card.className = 'q-month-card';
                 card.innerHTML = `
